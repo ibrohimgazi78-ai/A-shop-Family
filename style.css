@@ -1,0 +1,454 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
+/* ASOSIY SOZLAMALAR */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(52, 211, 153, 0.15),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(59, 130, 246, 0.12),
+      transparent 30%
+    ),
+    #0f172a;
+  background-attachment: fixed;
+  color: #f1f5f9;
+  font-family: "Poppins", sans-serif;
+  padding: 25px 20px;
+}
+
+/* EKRAN TANLASH */
+
+.device-menu {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.device-menu input {
+  display: none;
+}
+
+.device-menu label {
+  display: inline-block;
+  padding: 12px 22px;
+  margin: 5px;
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.device-menu label:hover {
+  border-color: #34d399;
+  transform: translateY(-2px);
+}
+
+#desktop:checked + label,
+#mobile:checked + label {
+  background: #34d399;
+  color: #0f172a;
+  font-weight: 700;
+  border-color: #34d399;
+}
+
+/* ASOSIY SAYT */
+
+.site-frame {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  container-type: inline-size;
+  transition: width 0.4s ease;
+}
+
+body:has(#mobile:checked) .site-frame {
+  width: min(390px, 100%);
+  border: 3px solid #334155;
+  border-radius: 20px;
+  padding: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(52, 211, 153, 0.12);
+}
+
+/* HEADER VA LOGOTIP */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 0;
+  border-bottom: 1px solid #334155;
+}
+
+.logo img {
+  width: 190px;
+  height: 75px;
+  object-fit: contain;
+  display: block;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+nav a {
+  color: #f1f5f9;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #34d399;
+}
+
+/* BOSH SAHIFA */
+
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero-small {
+  color: #34d399;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.hero-description {
+  color: #94a3b8;
+  font-size: 16px;
+  max-width: 650px;
+  margin: 0 auto 30px;
+  line-height: 1.8;
+}
+
+/* ASOSIY TUGMA */
+
+.main-button {
+  background: #34d399;
+  color: #0f172a;
+  padding: 12px 22px;
+  border-radius: 9px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.main-button:hover {
+  background: #10b981;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(52, 211, 153, 0.2);
+}
+
+/* MAGAZIN */
+
+.shop {
+  margin: 40px 0 80px;
+  text-align: center;
+}
+
+.shop-title {
+  font-size: 32px;
+  color: #34d399;
+  text-shadow: 0 0 20px rgba(52, 211, 153, 0.3);
+}
+
+.shop-text {
+  color: #94a3b8;
+  margin: 10px 0 30px;
+}
+
+/* BO'LIMLAR */
+
+.category-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.category-card {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 30px 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  border-color: #34d399;
+  box-shadow: 0 10px 30px rgba(52, 211, 153, 0.08);
+}
+
+.category-card span {
+  font-size: 42px;
+}
+
+.category-card h3 {
+  color: #34d399;
+  font-size: 17px;
+  margin: 15px 0 10px;
+}
+
+.category-card p {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* TANLANGAN BO'LIM */
+
+.shop:has(#food:checked) label[for="food"],
+.shop:has(#drinks:checked) label[for="drinks"],
+.shop:has(#sweets:checked) label[for="sweets"] {
+  border-color: #34d399;
+  background: #263b43;
+}
+
+/* MAHSULOTLAR */
+
+.shop input[type="radio"] {
+  display: none;
+}
+
+.products {
+  margin-top: 40px;
+}
+
+.product-list {
+  display: none;
+  text-align: left;
+  animation: fadeIn 0.5s ease;
+}
+
+.product-list h2 {
+  color: #34d399;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+/* BO'LIM FILTRI */
+
+#food:checked ~ .products .food-list {
+  display: block;
+}
+
+#drinks:checked ~ .products .drinks-list {
+  display: block;
+}
+
+#sweets:checked ~ .products .sweets-list {
+  display: block;
+}
+
+/* MAHSULOT KARTALARI */
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  margin-bottom: 15px;
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  transition: 0.3s;
+  overflow: hidden;
+}
+
+.product:hover {
+  border-color: #34d399;
+  transform: translateX(5px);
+  box-shadow: 0 8px 25px rgba(52, 211, 153, 0.08);
+}
+
+.product img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #334155;
+  transition: transform 0.4s ease;
+}
+
+.product:hover img {
+  transform: scale(1.06);
+}
+
+.product div {
+  flex: 1;
+}
+
+.product h3 {
+  color: #f1f5f9;
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.product p {
+  color: #34d399;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 1px solid #334155;
+  color: #94a3b8;
+  line-height: 2;
+}
+
+.footer h3 {
+  color: #34d399;
+  margin-bottom: 10px;
+}
+
+/* ANIMATSIYA */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TELEFON KO'RINISHI */
+
+@container (max-width: 650px) {
+  .header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .logo img {
+    width: 170px;
+    height: 65px;
+  }
+
+  nav {
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 50px 5px;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .category-cards {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .category-card {
+    padding: 22px 12px;
+  }
+
+  .shop-title {
+    font-size: 25px;
+  }
+
+  .product {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .product img {
+    width: 75px;
+    height: 75px;
+  }
+
+  .product h3 {
+    font-size: 14px;
+  }
+
+  .product p {
+    font-size: 13px;
+  }
+
+  .product-list h2 {
+    font-size: 19px;
+  }
+}
+
+/* HAQIQIY TELEFON EKRANI */
+
+@media (max-width: 650px) {
+  body {
+    padding: 15px 10px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav {
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 50px 5px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .category-cards {
+    grid-template-columns: 1fr;
+  }
+}
