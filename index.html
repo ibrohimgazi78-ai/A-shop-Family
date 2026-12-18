@@ -30,6 +30,16 @@
           <a href="#bolimlar">Mahsulotlar</a>
           <a href="#aloqa">Aloqa</a>
         </nav>
+
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Oq rejimga o'tish"
+          title="Rangni almashtirish"
+        >
+          ☀️
+        </button>
       </header>
 
       <main>
@@ -641,5 +651,22 @@
         <p>© 2026 A'Shop Family. Barcha huquqlar himoyalangan.</p>
       </footer>
     </div>
+
+    <script>
+      const themeToggle = document.getElementById("themeToggle");
+
+      themeToggle.addEventListener("click", function () {
+        document.body.classList.toggle("light-mode");
+        if (document.body.classList.contains("light-mode")) {
+          themeToggle.textContent = "🌙";
+          themeToggle.setAttribute("aria-label", "Qora rejimga o'tish");
+          themeToggle.title = "Qora rejim";
+        } else {
+          themeToggle.textContent = "☀️";
+          themeToggle.setAttribute("aria-label", "Oq rejimga o'tish");
+          themeToggle.title = "Oq rejim";
+        }
+      });
+    </script>
   </body>
 </html>

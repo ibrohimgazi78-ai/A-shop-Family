@@ -29,6 +29,9 @@ body {
   color: #f1f5f9;
   font-family: "Poppins", sans-serif;
   padding: 25px 20px;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
 }
 
 /* EKRAN TANLASH */
@@ -51,12 +54,16 @@ body {
   border: 1px solid #334155;
   border-radius: 10px;
   cursor: pointer;
-  transition: 0.3s;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .device-menu label:hover {
   border-color: #34d399;
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 15px rgba(52, 211, 153, 0.15);
 }
 
 #desktop:checked + label,
@@ -71,7 +78,7 @@ body {
 
 .site-frame {
   width: 100%;
-  max-width: 1000px;
+  max-width: none;
   margin: 0 auto;
   container-type: inline-size;
   transition: width 0.4s ease;
@@ -114,11 +121,38 @@ nav a {
   color: #f1f5f9;
   text-decoration: none;
   font-size: 14px;
-  transition: 0.3s;
+  transition: color 0.3s ease;
 }
 
 nav a:hover {
   color: #34d399;
+}
+
+/* QUYOSH VA OY TUGMASI */
+
+.theme-toggle {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+  border-radius: 50%;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 23px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.theme-toggle:hover {
+  border-color: #34d399;
+  transform: rotate(25deg) scale(1.1);
+  box-shadow: 0 6px 18px rgba(52, 211, 153, 0.2);
 }
 
 /* BOSH SAHIFA */
@@ -126,6 +160,32 @@ nav a:hover {
 .hero {
   text-align: center;
   padding: 100px 20px;
+  background: linear-gradient(
+    120deg,
+    rgba(52, 211, 153, 0.22),
+    rgba(59, 130, 246, 0.22),
+    rgba(52, 211, 153, 0.22)
+  );
+  background-size: 200% 200%;
+  border-radius: 20px;
+  animation: gradientFlow 8s ease infinite;
+  transition: background 0.4s ease;
+}
+
+/* GRADIENT HARAKATI */
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 .hero-small {
@@ -137,10 +197,42 @@ nav a:hover {
 }
 
 .hero h1 {
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
   font-size: 48px;
   font-weight: 800;
   line-height: 1.3;
   margin-bottom: 20px;
+  border-right: 3px solid #34d399;
+  padding-right: 5px;
+  transition: color 0.3s ease;
+  animation:
+    typing 3s steps(52, end) forwards,
+    cursorBlink 0.75s step-end infinite;
+}
+
+/* SARLAVHA ANIMATSIYASI */
+
+@keyframes typing {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes cursorBlink {
+  0%,
+  100% {
+    border-color: transparent;
+  }
+
+  50% {
+    border-color: #34d399;
+  }
 }
 
 .hero-description {
@@ -161,13 +253,16 @@ nav a:hover {
   font-weight: 600;
   text-decoration: none;
   display: inline-block;
-  transition: 0.3s;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 }
 
 .main-button:hover {
   background: #10b981;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(52, 211, 153, 0.2);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 28px rgba(52, 211, 153, 0.3);
 }
 
 /* MAGAZIN */
@@ -202,13 +297,16 @@ nav a:hover {
   border-radius: 14px;
   padding: 30px 15px;
   cursor: pointer;
-  transition: 0.3s;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .category-card:hover {
   transform: translateY(-6px);
   border-color: #34d399;
-  box-shadow: 0 10px 30px rgba(52, 211, 153, 0.08);
+  box-shadow: 0 16px 35px rgba(52, 211, 153, 0.2);
 }
 
 .category-card span {
@@ -283,14 +381,17 @@ nav a:hover {
   background: rgba(30, 41, 59, 0.95);
   border: 1px solid #334155;
   border-radius: 12px;
-  transition: 0.3s;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
   overflow: hidden;
 }
 
 .product:hover {
   border-color: #34d399;
-  transform: translateX(5px);
-  box-shadow: 0 8px 25px rgba(52, 211, 153, 0.08);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(52, 211, 153, 0.18);
 }
 
 .product img {
@@ -299,7 +400,7 @@ nav a:hover {
   object-fit: cover;
   border-radius: 10px;
   background: #334155;
-  transition: transform 0.4s ease;
+  transition: transform 0.3s ease;
 }
 
 .product:hover img {
@@ -337,7 +438,7 @@ nav a:hover {
   margin-bottom: 10px;
 }
 
-/* ANIMATSIYA */
+/* MAHSULOTLAR ANIMATSIYASI */
 
 @keyframes fadeIn {
   from {
@@ -450,5 +551,118 @@ nav a:hover {
 
   .category-cards {
     grid-template-columns: 1fr;
+  }
+}
+
+/* OQ REJIM */
+
+body.light-mode {
+  background: #ffffff;
+  color: #111111;
+}
+
+body.light-mode .header {
+  border-bottom-color: #dddddd;
+}
+
+body.light-mode nav a {
+  color: #111111;
+}
+
+body.light-mode nav a:hover {
+  color: #555555;
+}
+
+body.light-mode .hero-description {
+  color: #555555;
+}
+
+body.light-mode .shop-title {
+  color: #111111;
+  text-shadow: none;
+}
+
+body.light-mode .shop-text {
+  color: #555555;
+}
+
+body.light-mode .category-card {
+  background: #ffffff;
+  border-color: #dddddd;
+}
+
+body.light-mode .category-card h3 {
+  color: #111111;
+}
+
+body.light-mode .category-card p {
+  color: #555555;
+}
+
+body.light-mode .shop:has(#food:checked) label[for="food"],
+body.light-mode .shop:has(#drinks:checked) label[for="drinks"],
+body.light-mode .shop:has(#sweets:checked) label[for="sweets"] {
+  background: #eeeeee;
+  border-color: #111111;
+}
+
+body.light-mode .product {
+  background: #ffffff;
+  border-color: #dddddd;
+}
+
+body.light-mode .product h3 {
+  color: #111111;
+}
+
+body.light-mode .product p {
+  color: #111111;
+}
+
+body.light-mode .product-list h2 {
+  color: #111111;
+}
+
+body.light-mode .product img {
+  background: #eeeeee;
+}
+
+body.light-mode .footer {
+  color: #555555;
+  border-top-color: #dddddd;
+}
+
+body.light-mode .footer h3 {
+  color: #111111;
+}
+
+body.light-mode .theme-toggle {
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+body.light-mode .theme-toggle:hover {
+  border-color: #555555;
+}
+
+/* HARAKATNI YOQTIRMAYDIGANLAR UCHUN */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hero h1 {
+    clip-path: none;
+    border-right: none;
+  }
+
+  .hero {
+    background-position: 50% 50%;
   }
 }
