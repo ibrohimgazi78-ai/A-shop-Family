@@ -5,668 +5,1070 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>𝓐’𝓢𝓱𝓸𝓹 𝓕𝓪𝓶𝓲𝓵𝔂</title>
     <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
-
   <body>
-    <div class="device-menu">
-      <input type="radio" name="device" id="desktop" checked />
-      <label for="desktop">💻 Kompyuter</label>
-
-      <input type="radio" name="device" id="mobile" />
-      <label for="mobile">📱 Telefon</label>
-    </div>
-
     <div class="site-frame">
       <header class="header">
         <a href="#bosh-sahifa" class="logo">
           <img
             src="https://i.ibb.co/ksDgsY54/a-clean-modern-vector-logo-brand-image-on-a-dark.png"
-            alt="A'Shop Family logotipi"
+            alt="A'Shop Family logo"
           />
+          <span>A'Shop <b>Family</b></span>
         </a>
 
         <nav>
-          <a href="#bosh-sahifa">Bosh sahifa</a>
-          <a href="#bolimlar">Mahsulotlar</a>
-          <a href="#aloqa">Aloqa</a>
+          <a href="#bosh-sahifa" data-i18n="home">Bosh sahifa</a>
+          <a href="#mahsulotlar" data-i18n="products">Mahsulotlar</a>
+          <a href="#aloqa" data-i18n="contact">Aloqa</a>
         </nav>
 
-        <button
-          class="theme-toggle"
-          id="themeToggle"
-          type="button"
-          aria-label="Oq rejimga o'tish"
-          title="Rangni almashtirish"
-        >
-          ☀️
-        </button>
+        <div class="header-actions">
+          <button class="cart-open" id="cartOpen" aria-label="Jamlash">
+            🛒 <span id="cartCount">0</span>
+          </button>
+          <button
+            class="settings-open"
+            id="settingsOpen"
+            aria-label="Sozlamalar"
+          >
+            ⚙
+          </button>
+        </div>
       </header>
 
       <main>
         <section class="hero" id="bosh-sahifa">
-          <p class="hero-small">𝓐’𝓢𝓱𝓸𝓹 𝓕𝓪𝓶𝓲𝓵𝔂</p>
+          <div class="hero-content">
+            <span class="eyebrow" data-i18n="welcome"
+              >A'Shop Family do‘koniga xush kelibsiz</span
+            >
+            <h1 data-i18n="heroTitle">
+              Kerakli mahsulotlarni uydan chiqmasdan ko‘ring!
+            </h1>
+            <p data-i18n="heroText">
+              Do‘konimizdagi mahsulotlar va narxlar bilan tanishing. O‘zingizga
+              kerakli mahsulotni oson toping.
+            </p>
+            <a href="#mahsulotlar" class="main-button" data-i18n="viewProducts"
+              >Mahsulotlarni ko‘rish →</a
+            >
+          </div>
 
-          <h1>Kerakli mahsulotlarni uydan chiqmasdan ko'ring!</h1>
-
-          <p class="hero-description">
-            Sevimli mahsulotlaringizni tanlang va narxlarini bir joyda ko'ring.
-          </p>
-
-          <a class="main-button" href="#bolimlar"> Mahsulotlarni ko'rish </a>
+          <div class="hero-decoration">
+            <div class="hero-circle">🛍️</div>
+            <span class="float-item item-one">🍫</span>
+            <span class="float-item item-two">🥤</span>
+            <span class="float-item item-three">🍞</span>
+          </div>
         </section>
 
-        <section class="shop" id="bolimlar">
-          <h2 class="shop-title">Bizning bo'limlar</h2>
-          <p class="shop-text">O'zingizga kerakli bo'limni tanlang</p>
-
-          <input type="radio" name="category" id="food" checked />
-          <input type="radio" name="category" id="drinks" />
-          <input type="radio" name="category" id="sweets" />
-
-          <div class="category-cards">
-            <label class="category-card" for="food">
-              <span>🥖</span>
-              <h3>Oziq-ovqat</h3>
-              <p>15 ta mahsulot</p>
-            </label>
-
-            <label class="category-card" for="drinks">
-              <span>🥤</span>
-              <h3>Ichimliklar</h3>
-              <p>15 ta mahsulot</p>
-            </label>
-
-            <label class="category-card" for="sweets">
-              <span>🍫</span>
-              <h3>Shirinliklar</h3>
-              <p>15 ta mahsulot</p>
-            </label>
+        <section class="products-section" id="mahsulotlar">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow" data-i18n="ourStore">BIZNING DO‘KON</span>
+              <h2 data-i18n="chooseProduct">Mahsulotni tanlang</h2>
+            </div>
+            <span class="product-count" id="productCount">15 ta mahsulot</span>
           </div>
 
-          <div class="products">
-            <!-- OZIQ-OVQAT: 15 TA -->
-
-            <div class="product-list food-list">
-              <h2>🥖 Oziq-ovqat mahsulotlari</h2>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400"
-                  alt="Yopgan non"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Yopgan non</h3>
-                  <p>5 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400"
-                  alt="Qatiq"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Qatiq</h3>
-                  <p>12 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400"
-                  alt="Sut"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Sut (qutida)</h3>
-                  <p>16 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=400"
-                  alt="Tuxum"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Tuxum (1 dona)</h3>
-                  <p>2 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400"
-                  alt="Guruch"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Guruch (1 kg)</h3>
-                  <p>22 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://oziqovqat.uz/uploads/products/13603/HPTvknE6rlun.jpg"
-                  alt="Shakar"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Shakar (1 kg)</h3>
-                  <p>10 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=400"
-                  alt="Un"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Un (1 kg)</h3>
-                  <p>20 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400"
-                  alt="O'simlik yog'i"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Yog' (1 litr)</h3>
-                  <p>25 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbIfQeCBum8is8OoHYeZAIIeQjZQzexhThuFB47GpkSVr4FqKhIQnA-1nC&s=10"
-                  alt="Makaron"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Makaron</h3>
-                  <p>10 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfhvoNEmCFQTfgnM2c_1UjC2bLbe7cQ9Lsglt1cp1ZCGCXXO_P39uyobI&s=10"
-                  alt="Kolbasa"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Kolbasa</h3>
-                  <p>65 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://sirstat.uz/images/2024obhiyestok/137.jpg"
-                  alt="Tovuq go'shti"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Tovuq go'shti</h3>
-                  <p>43 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIghATVG3v95IqkJ8AoB4bnkIUHPHRCjD7ZCwaQ3QAaw3RDzEDsYrNxQcT&s=10"
-                  alt="Mosh"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Mosh</h3>
-                  <p>30 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvjiWUdSt-8gE97ROMarBKrpCS0LHQqx8648c0hGdVpbse2E9ubUGF1Nk&s=10"
-                  alt="Mol go'shti"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Mol go'shti</h3>
-                  <p>135 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPOukG6Qn8zQXADkxIf4V1kFc1t63GPlrXQmP7gQ1uar4_dDGeUVcDZy-x&s=10"
-                  alt="Baliq"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Baliq</h3>
-                  <p>89 990 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbLz-s0-e4MVXJZFGCBXFhPUTZZoKyvDiNaTAXy8HKN1fs2kT6MRcxgCM&s=10"
-                  alt="Qiyma"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Qiyma</h3>
-                  <p>110 000 so'm</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- ICHIMLIKLAR: 15 TA -->
-
-            <div class="product-list drinks-list">
-              <h2>🥤 Ichimliklar</h2>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1559839914-17aae19cec71?w=400"
-                  alt="Suv"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Suv (1,5 litr)</h3>
-                  <p>4 500 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400"
-                  alt="Coca-Cola"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Coca-Cola (1 litr)</h3>
-                  <p>11 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=400"
-                  alt="Fanta"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Fanta (1 litr)</h3>
-                  <p>12 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400"
-                  alt="Sharbat"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Sharbat (1 litr)</h3>
-                  <p>18 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400"
-                  alt="Pepsi"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Pepsi (1 litr)</h3>
-                  <p>12 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQocHVbhRZR6WXpTslVDCx4twheJqMC6_7AIIy-9q0s1A&s"
-                  alt="Mineral suv"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Mineral suv (1 litr)</h3>
-                  <p>5 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://gorillaenergy.com/cdn/shop/files/Gorila_ORIGINAL_can_mockup_500ml_khabib_e372f847-e020-4705-b1c5-f9300fad9e05.png?v=1763397878&width=800"
-                  alt="Gorilla Original"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Gorilla Original (500 ml)</h3>
-                  <p>15 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://www.torani.com/media/catalog/product/l/e/lemon_iced_tea.jpg?optimize=medium&fit=bounds&height=&width="
-                  alt="Ice Tea"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Ice Tea (250 ml)</h3>
-                  <p>6 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://dostavo4ka.uz/upload-file/2021/05/05/493/c07a1652-3982-44aa-8eeb-37cc0820484c.jpg"
-                  alt="Flash energetik"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Flash energetik</h3>
-                  <p>12 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://dostavo4ka.uz/upload-file/2021/07/01/6221/570d52c6-a3dd-4328-8dcc-102e9dd9cb75.jpg"
-                  alt="Red Bull"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Red Bull</h3>
-                  <p>20 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS68XybLQxxZm34nZthKCwodm_gLIefl7r-WRQH6sIgLSkoMVI6nB76prvm&s=10"
-                  alt="Sprite"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Sprite</h3>
-                  <p>10 990 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTS38bwudJR2Ht-CoJryuPmZWxhMHNHPJktDxXLvV1f_V4c7SpvvKkXd_ni&s=10"
-                  alt="Micco"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Micco</h3>
-                  <p>6 990 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFaz4baYkB2IowpRGIoG1c7iiOJ2KsYCEWjrUcD2yspukRW76P3QdVsFtR&s=10"
-                  alt="Raya"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Raya</h3>
-                  <p>6 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGWAw--z4sZ046GAblgG_eOf7wvgCSTzpxNlXrOOdyeJ4vKXs7KbQhzuw&s=10"
-                  alt="Moxito Fresh"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Moxito Fresh</h3>
-                  <p>12 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://tsx.x5static.net/i/400x400-fit/xdelivery/files/99/00/2a8e542812d7e42a83d7659e3b3d.jpg"
-                  alt="Dyushes"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Dyushes</h3>
-                  <p>9 990 so'm</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- SHIRINLIKLAR: 15 TA -->
-
-            <div class="product-list sweets-list">
-              <h2>🍫 Shirinliklar</h2>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1511381939415-e44015466834?w=400"
-                  alt="Alpen Gold"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Alpen Gold</h3>
-                  <p>24 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400"
-                  alt="Pechenye"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Pechenye</h3>
-                  <p>13 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400"
-                  alt="Shokoladli tort"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Shokoladli tort (1 kg)</h3>
-                  <p>75 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1581798459219-318e76aecc7b?w=400"
-                  alt="Konfet"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Konfet (1 kg)</h3>
-                  <p>45 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400"
-                  alt="Vafli"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Vafli</h3>
-                  <p>33 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://images.unsplash.com/photo-1560008581-09826d1de69e?w=400"
-                  alt="Muzqaymoq"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Muzqaymoq</h3>
-                  <p>16 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://images.uzum.uz/d9fgo9c9g1ku9j5l7vd0/original.jpg"
-                  alt="Haribo"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Haribo</h3>
-                  <p>7 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://basket-01.wbbasket.ru/vol112/part11227/11227923/images/big/1.webp?picsUpdate=0"
-                  alt="Snickers"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Snickers</h3>
-                  <p>6 990 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPblaQJ_qFn8XiwzBhTzbjYJSwTkqtoF2DIHZ_Cr3-W_sSAGHezKs3R30&s=10"
-                  alt="Kinder Bueno"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Kinder Bueno</h3>
-                  <p>14 990 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://dostavka-cvetov24.uz/wp-content/uploads/2021/10/konfety-raffaello-150-g.jpg"
-                  alt="Raffaello"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Raffaello</h3>
-                  <p>42 990 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://cdn.shopify.com/s/files/1/0558/7366/7206/files/Trademark_image_1.jpg?v=1782325607"
-                  alt="Oreo"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Oreo</h3>
-                  <p>12 990 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxASXt8IPYxCFSkt1F6O0BikiK8vCm1dsgxkAkPj4etQ&s"
-                  alt="KitKat"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>KitKat</h3>
-                  <p>14 000 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzgutnRPk48i1Bfi6Ha7E4d3qBPknMXOPkE4wD6ujdJqK-K9JplRvMIHQd&s=10"
-                  alt="Twix"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Twix</h3>
-                  <p>13 990 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-X5I-4uRcBM6POoXMFr70qFjCKJXxNMLE17HBxsb17LiReuql8-7jxDE-&s=10"
-                  alt="Milka"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Milka</h3>
-                  <p>16 990 so'm</p>
-                </div>
-              </div>
-
-              <div class="product">
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwqDm-Bl-Oow2-HpNpNcwa2t8X47OWXG0Yq8_Kkw9R7nqkolz0V7F0QYmM&s=10"
-                  alt="Millennium"
-                  loading="lazy"
-                />
-                <div>
-                  <h3>Millennium</h3>
-                  <p>13 990 so'm</p>
-                </div>
-              </div>
-            </div>
+          <div class="category-list">
+            <button
+              class="category-button active"
+              data-category="food"
+              data-i18n="food"
+            >
+              🍞 Oziq-ovqat
+            </button>
+            <button
+              class="category-button"
+              data-category="drinks"
+              data-i18n="drinks"
+            >
+              🥤 Ichimliklar
+            </button>
+            <button
+              class="category-button"
+              data-category="sweets"
+              data-i18n="sweets"
+            >
+              🍫 Shirinliklar
+            </button>
           </div>
+
+          <div class="products-grid" id="productsGrid"></div>
         </section>
       </main>
 
-      <footer class="footer" id="aloqa">
-        <h3>🛒 𝓐’𝓢𝓱𝓸𝓹 𝓕𝓪𝓶𝓲𝓵𝔂</h3>
-        <p>Biz bilan bog'laning va xaridlaringizni osonlashtiring!</p>
-        <p>© 2026 A'Shop Family. Barcha huquqlar himoyalangan.</p>
+      <footer id="aloqa">
+        <div class="footer-logo">A'Shop <b>Family</b></div>
+        <p data-i18n="footerText">
+          Mahsulotlar va narxlar — barchasi bir joyda!
+        </p>
+        <span>© 2026 A'Shop Family</span>
       </footer>
     </div>
 
-    <script>
-      const themeToggle = document.getElementById("themeToggle");
+    <!-- SOZLAMALAR -->
+    <div class="settings-overlay" id="settingsOverlay"></div>
 
-      themeToggle.addEventListener("click", function () {
-        document.body.classList.toggle("light-mode");
-        if (document.body.classList.contains("light-mode")) {
-          themeToggle.textContent = "🌙";
-          themeToggle.setAttribute("aria-label", "Qora rejimga o'tish");
-          themeToggle.title = "Qora rejim";
+    <aside class="settings-panel" id="settingsPanel">
+      <div class="settings-heading">
+        <h2 data-i18n="settings">Sozlamalar</h2>
+        <button id="settingsClose" aria-label="Yopish">✕</button>
+      </div>
+
+      <div class="setting-group">
+        <h3 data-i18n="language">🌐 Tilni tanlash</h3>
+        <div class="language-options">
+          <button class="language-button active" data-language="uz">
+            🇺🇿 O‘zbekcha
+          </button>
+          <button class="language-button" data-language="ru">🇷🇺 Русский</button>
+          <button class="language-button" data-language="en">🇬🇧 English</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3 data-i18n="appearance">🎨 Ko‘rinish</h3>
+        <div class="mode-options">
+          <button class="mode-button" data-mode="dark">
+            🌙 <span data-i18n="dark">Qorong‘i</span>
+          </button>
+          <button class="mode-button" data-mode="light">
+            ☀️ <span data-i18n="light">Yorug‘</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3 data-i18n="colors">Ranglar</h3>
+        <div class="color-options">
+          <button
+            class="color-button green selected"
+            data-accent="green"
+            aria-label="Yashil"
+          ></button>
+          <button
+            class="color-button lavender"
+            data-accent="lavender"
+            aria-label="Lavanda"
+          ></button>
+          <button
+            class="color-button blue"
+            data-accent="blue"
+            aria-label="Ko‘k"
+          ></button>
+          <button
+            class="color-button pink"
+            data-accent="pink"
+            aria-label="Pushti"
+          ></button>
+          <button
+            class="color-button orange"
+            data-accent="orange"
+            aria-label="To‘q sariq"
+          ></button>
+          <button
+            class="color-button cyan"
+            data-accent="cyan"
+            aria-label="Havorang"
+          ></button>
+          <button
+            class="color-button red"
+            data-accent="red"
+            aria-label="Qizil"
+          ></button>
+          <button
+            class="color-button yellow"
+            data-accent="yellow"
+            aria-label="Sariq"
+          ></button>
+          <button
+            class="color-button teal"
+            data-accent="teal"
+            aria-label="Moviy-yashil"
+          ></button>
+          <button
+            class="color-button purple"
+            data-accent="purple"
+            aria-label="Binafsha"
+          ></button>
+          <button
+            class="color-button lime"
+            data-accent="lime"
+            aria-label="Och yashil"
+          ></button>
+          <button
+            class="color-button coral"
+            data-accent="coral"
+            aria-label="Marjon"
+          ></button>
+          <button class="color-button indigo premium" data-accent="indigo">
+            🔒
+          </button>
+          <button class="color-button sunset premium" data-accent="sunset">
+            🔒
+          </button>
+          <button class="color-button amber premium" data-accent="amber">
+            🔒
+          </button>
+        </div>
+        <p
+          class="premium-message"
+          id="premiumMessage"
+          data-i18n="premiumMessage"
+        >
+          Bu rang Premium versiyada mavjud.
+        </p>
+      </div>
+
+      <div class="setting-group">
+        <h3 data-i18n="device">📱 Qurilma ko‘rinishi</h3>
+        <div class="mode-options">
+          <button class="device-button active" data-device="desktop">
+            🖥️ <span data-i18n="computer">Kompyuter</span>
+          </button>
+          <button class="device-button" data-device="mobile">
+            📱 <span data-i18n="phone">Telefon</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- JAMLASH BO‘LIMI -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <aside class="cart-panel" id="cartPanel">
+      <div class="settings-heading">
+        <h2 data-i18n="cartTitle">🛒 Jamlash</h2>
+        <button id="cartClose" aria-label="Yopish">✕</button>
+      </div>
+
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="cart-bottom">
+        <div class="cart-total-row">
+          <span data-i18n="cartTotal">Umumiy narx:</span>
+          <strong id="cartTotal">0 so‘m</strong>
+        </div>
+        <button id="clearCart" class="clear-cart" data-i18n="clearCart">
+          Jamlashni tozalash
+        </button>
+        <p class="cart-note" data-i18n="cartNote">
+          Bu bo‘lim mahsulotlarni jamlab, umumiy narxni hisoblash uchun.
+        </p>
+      </div>
+    </aside>
+
+    <script>
+      const products = {
+        food: [
+          {
+            uz: "Yopgan non",
+            ru: "Лепёшка",
+            en: "Flatbread",
+            price: "5 000",
+            img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400",
+          },
+          {
+            uz: "Qatiq",
+            ru: "Катык",
+            en: "Katyk yogurt",
+            price: "12 000",
+            img: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400",
+          },
+          {
+            uz: "Sut (qutida)",
+            ru: "Молоко (в упаковке)",
+            en: "Packaged milk",
+            price: "16 000",
+            img: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400",
+          },
+          {
+            uz: "Tuxum (1 dona)",
+            ru: "Яйцо (1 шт.)",
+            en: "Egg (1 pc)",
+            price: "2 000",
+            img: "https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=400",
+          },
+          {
+            uz: "Guruch (1 kg)",
+            ru: "Рис (1 кг)",
+            en: "Rice (1 kg)",
+            price: "22 000",
+            img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400",
+          },
+          {
+            uz: "Shakar (1 kg)",
+            ru: "Сахар (1 кг)",
+            en: "Sugar (1 kg)",
+            price: "10 000",
+            img: "https://oziqovqat.uz/uploads/products/13603/HPTvknE6rlun.jpg",
+          },
+          {
+            uz: "Un (1 kg)",
+            ru: "Мука (1 кг)",
+            en: "Flour (1 kg)",
+            price: "20 000",
+            img: "https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=400",
+          },
+          {
+            uz: "Yog‘ (1 litr)",
+            ru: "Масло (1 л)",
+            en: "Cooking oil (1 L)",
+            price: "25 000",
+            img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400",
+          },
+          {
+            uz: "Makaron",
+            ru: "Макароны",
+            en: "Pasta",
+            price: "10 000",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbIfQeCBum8is8OoHYeZAIIeQjZQzexhThuFB47GpkSVr4FqKhIQnA-1nC&s=10",
+          },
+          {
+            uz: "Kolbasa",
+            ru: "Колбаса",
+            en: "Sausage",
+            price: "65 000",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfhvoNEmCFQTfgnM2c_1UjC2bLbe7cQ9Lsglt1cp1ZCGCXXO_P39uyobI&s=10",
+          },
+          {
+            uz: "Tovuq go‘shti",
+            ru: "Куриное мясо",
+            en: "Chicken",
+            price: "43 000",
+            img: "https://sirstat.uz/images/2024obhiyestok/137.jpg",
+          },
+          {
+            uz: "Mosh",
+            ru: "Маш",
+            en: "Mung beans",
+            price: "30 000",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIghATVG3v95IqkJ8AoB4bnkIUHPHRCjD7ZCwaQ3QAaw3RDzEDsYrNxQcT&s=10",
+          },
+          {
+            uz: "Mol go‘shti",
+            ru: "Говядина",
+            en: "Beef",
+            price: "135 000",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvjiWUdSt-8gE97ROMarBKrpCS0LHQqx8648c0hGdVpbse2E9ubUGF1Nk&s=10",
+          },
+          {
+            uz: "Baliq",
+            ru: "Рыба",
+            en: "Fish",
+            price: "89 990",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPOukG6Qn8zQXADkxIf4V1kFc1t63GPlrXQmP7gQ1uar4_dDGeUVcDZy-x&s=10",
+          },
+          {
+            uz: "Qiyma",
+            ru: "Фарш",
+            en: "Minced meat",
+            price: "110 000",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbLz-s0-e4MVXJZFGCBXFhPUTZZoKyvDiNaTAXy8HKN1fs2kT6MRcxgCM&s=10",
+          },
+        ],
+
+        drinks: [
+          {
+            uz: "Suv (1,5 litr)",
+            ru: "Вода (1,5 л)",
+            en: "Water (1.5 L)",
+            price: "4 500",
+            img: "https://images.unsplash.com/photo-1559839914-17aae19cec71?w=400",
+          },
+          {
+            uz: "Coca-Cola (1 litr)",
+            ru: "Coca-Cola (1 л)",
+            en: "Coca-Cola (1 L)",
+            price: "11 000",
+            img: "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400",
+          },
+          {
+            uz: "Fanta (1 litr)",
+            ru: "Fanta (1 л)",
+            en: "Fanta (1 L)",
+            price: "12 000",
+            img: "https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=400",
+          },
+          {
+            uz: "Sharbat (1 litr)",
+            ru: "Сок (1 л)",
+            en: "Juice (1 L)",
+            price: "18 000",
+            img: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400",
+          },
+          {
+            uz: "Pepsi (1 litr)",
+            ru: "Pepsi (1 л)",
+            en: "Pepsi (1 L)",
+            price: "12 000",
+            img: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400",
+          },
+          {
+            uz: "Mineral suv (1 litr)",
+            ru: "Минеральная вода (1 л)",
+            en: "Mineral water (1 L)",
+            price: "5 000",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQocHVbhRZR6WXpTslVDCx4twheJqMC6_7AIIy-9q0s1A&s",
+          },
+          {
+            uz: "Gorilla Original (500 ml)",
+            ru: "Gorilla Original (500 мл)",
+            en: "Gorilla Original (500 ml)",
+            price: "15 000",
+            img: "https://gorillaenergy.com/cdn/shop/files/Gorila_ORIGINAL_can_mockup_500ml_khabib_e372f847-e020-4705-b1c5-f9300fad9e05.png?v=1763397878&width=800",
+          },
+          {
+            uz: "Ice Tea (250 ml)",
+            ru: "Холодный чай (250 мл)",
+            en: "Iced tea (250 ml)",
+            price: "6 000",
+            img: "https://www.torani.com/media/catalog/product/l/e/lemon_iced_tea.jpg?optimize=medium&fit=bounds&height=&width=",
+          },
+          {
+            uz: "Flash energetik",
+            ru: "Энергетик Flash",
+            en: "Flash energy drink",
+            price: "12 000",
+            img: "https://dostavo4ka.uz/upload-file/2021/05/05/493/c07a1652-3982-44aa-8eeb-37cc0820484c.jpg",
+          },
+          {
+            uz: "Red Bull",
+            ru: "Red Bull",
+            en: "Red Bull",
+            price: "20 000",
+            img: "https://dostavo4ka.uz/upload-file/2021/07/01/6221/570d52c6-a3dd-4328-8dcc-102e9dd9cb75.jpg",
+          },
+          {
+            uz: "Sprite",
+            ru: "Sprite",
+            en: "Sprite",
+            price: "10 990",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS68XybLQxxZm34nZthKCwodm_gLIefl7r-WRQH6sIgLSkoMVI6nB76prvm&s=10",
+          },
+          {
+            uz: "Micco",
+            ru: "Micco",
+            en: "Micco",
+            price: "6 990",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTS38bwudJR2Ht-CoJryuPmZWxhMHNHPJktDxXLvV1f_V4c7SpvvKkXd_ni&s=10",
+          },
+          {
+            uz: "Raya",
+            ru: "Raya",
+            en: "Raya",
+            price: "6 000",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFaz4baYkB2IowpRGIoG1c7iiOJ2KsYCEWjrUcD2yspukRW76P3QdVsFtR&s=10",
+          },
+          {
+            uz: "Moxito Fresh",
+            ru: "Moxito Fresh",
+            en: "Moxito Fresh",
+            price: "12 000",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGWAw--z4sZ046GAblgG_eOf7wvgCSTzpxNlXrOOdyeJ4vKXs7KbQhzuw&s=10",
+          },
+          {
+            uz: "Dyushes",
+            ru: "Дюшес",
+            en: "Pear soda",
+            price: "9 990",
+            img: "https://tsx.x5static.net/i/400x400-fit/xdelivery/files/99/00/2a8e542812d7e42a83d7659e3b3d.jpg",
+          },
+        ],
+
+        sweets: [
+          {
+            uz: "Alpen Gold",
+            ru: "Alpen Gold",
+            en: "Alpen Gold",
+            price: "24 000",
+            img: "https://images.unsplash.com/photo-1511381939415-e44015466834?w=400",
+          },
+          {
+            uz: "Pechenye",
+            ru: "Печенье",
+            en: "Cookies",
+            price: "13 000",
+            img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400",
+          },
+          {
+            uz: "Shokoladli tort (1 kg)",
+            ru: "Шоколадный торт (1 кг)",
+            en: "Chocolate cake (1 kg)",
+            price: "75 000",
+            img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400",
+          },
+          {
+            uz: "Konfet (1 kg)",
+            ru: "Конфеты (1 кг)",
+            en: "Candy (1 kg)",
+            price: "45 000",
+            img: "https://images.unsplash.com/photo-1581798459219-318e76aecc7b?w=400",
+          },
+          {
+            uz: "Vafli",
+            ru: "Вафли",
+            en: "Wafers",
+            price: "33 000",
+            img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400",
+          },
+          {
+            uz: "Muzqaymoq",
+            ru: "Мороженое",
+            en: "Ice cream",
+            price: "16 000",
+            img: "https://images.unsplash.com/photo-1560008581-09826d1de69e?w=400",
+          },
+          {
+            uz: "Haribo",
+            ru: "Haribo",
+            en: "Haribo",
+            price: "7 000",
+            img: "https://images.uzum.uz/d9fgo9c9g1ku9j5l7vd0/original.jpg",
+          },
+          {
+            uz: "Snickers",
+            ru: "Snickers",
+            en: "Snickers",
+            price: "6 990",
+            img: "https://basket-01.wbbasket.ru/vol112/part11227/11227923/images/big/1.webp?picsUpdate=0",
+          },
+          {
+            uz: "Kinder Bueno",
+            ru: "Kinder Bueno",
+            en: "Kinder Bueno",
+            price: "14 990",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPblaQJ_qFn8XiwzBhTzbjYJSwTkqtoF2DIHZ_Cr3-W_sSAGHezKs3R30&s=10",
+          },
+          {
+            uz: "Raffaello",
+            ru: "Raffaello",
+            en: "Raffaello",
+            price: "42 990",
+            img: "https://dostavka-cvetov24.uz/wp-content/uploads/2021/10/konfety-raffaello-150-g.jpg",
+          },
+          {
+            uz: "Oreo",
+            ru: "Oreo",
+            en: "Oreo",
+            price: "12 990",
+            img: "https://cdn.shopify.com/s/files/1/0558/7366/7206/files/Trademark_image_1.jpg?v=1782325607",
+          },
+          {
+            uz: "KitKat",
+            ru: "KitKat",
+            en: "KitKat",
+            price: "14 000",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxASXt8IPYxCFSkt1F6O0BikiK8vCm1dsgxkAkPj4etQ&s",
+          },
+          {
+            uz: "Twix",
+            ru: "Twix",
+            en: "Twix",
+            price: "13 990",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzgutnRPk48i1Bfi6Ha7E4d3qBPknMXOPkE4wD6ujdJqK-K9JplRvMIHQd&s=10",
+          },
+          {
+            uz: "Milka",
+            ru: "Milka",
+            en: "Milka",
+            price: "16 990",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-X5I-4uRcBM6POoXMFr70qFjCKJXxNMLE17HBxsb17LiReuql8-7jxDE-&s=10",
+          },
+          {
+            uz: "Millennium",
+            ru: "Millennium",
+            en: "Millennium",
+            price: "13 990",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwqDm-Bl-Oow2-HpNpNcwa2t8X47OWXG0Yq8_Kkw9R7nqkolz0V7F0QYmM&s=10",
+          },
+        ],
+      };
+
+      const translations = {
+        uz: {
+          home: "Bosh sahifa",
+          products: "Mahsulotlar",
+          contact: "Aloqa",
+          welcome: "A'Shop Family do‘koniga xush kelibsiz",
+          heroTitle: "Kerakli mahsulotlarni uydan chiqmasdan ko‘ring!",
+          heroText:
+            "Do‘konimizdagi mahsulotlar va narxlar bilan tanishing. O‘zingizga kerakli mahsulotni oson toping.",
+          viewProducts: "Mahsulotlarni ko‘rish →",
+          ourStore: "BIZNING DO‘KON",
+          chooseProduct: "Mahsulotni tanlang",
+          food: "🍞 Oziq-ovqat",
+          drinks: "🥤 Ichimliklar",
+          sweets: "🍫 Shirinliklar",
+          settings: "Sozlamalar",
+          language: "🌐 Tilni tanlash",
+          appearance: "🎨 Ko‘rinish",
+          dark: "Qorong‘i",
+          light: "Yorug‘",
+          colors: "Ranglar",
+          device: "📱 Qurilma ko‘rinishi",
+          computer: "Kompyuter",
+          phone: "Telefon",
+          footerText: "Mahsulotlar va narxlar — barchasi bir joyda!",
+          premiumMessage: "Bu rang Premium versiyada mavjud.",
+          productCount: "ta mahsulot",
+          currency: "so‘m",
+          addCart: "Jamlashga qo‘shish",
+          cartTitle: "🛒 Jamlash",
+          cartTotal: "Umumiy narx:",
+          clearCart: "Jamlashni tozalash",
+          emptyCart: "Hozircha hech qanday mahsulot jamlanmagan.",
+          remove: "O‘chirish",
+          cartNote:
+            "Bu bo‘lim mahsulotlarni jamlab, umumiy narxni hisoblash uchun.",
+        },
+        ru: {
+          home: "Главная",
+          products: "Товары",
+          contact: "Контакты",
+          welcome: "Добро пожаловать в A'Shop Family",
+          heroTitle: "Выбирайте нужные товары, не выходя из дома!",
+          heroText:
+            "Ознакомьтесь с товарами и ценами нашего магазина. Легко найдите то, что вам нужно.",
+          viewProducts: "Посмотреть товары →",
+          ourStore: "НАШ МАГАЗИН",
+          chooseProduct: "Выберите товар",
+          food: "🍞 Продукты",
+          drinks: "🥤 Напитки",
+          sweets: "🍫 Сладости",
+          settings: "Настройки",
+          language: "🌐 Выберите язык",
+          appearance: "🎨 Внешний вид",
+          dark: "Тёмная тема",
+          light: "Светлая тема",
+          colors: "Цвета",
+          device: "📱 Вид устройства",
+          computer: "Компьютер",
+          phone: "Телефон",
+          footerText: "Товары и цены — всё в одном месте!",
+          premiumMessage: "Этот цвет доступен в Premium версии.",
+          productCount: "товаров",
+          currency: "сум",
+          addCart: "Добавить в список",
+          cartTitle: "🛒 Список товаров",
+          cartTotal: "Общая сумма:",
+          clearCart: "Очистить список",
+          emptyCart: "Список пока пуст.",
+          remove: "Удалить",
+          cartNote:
+            "Здесь можно собрать товары и посмотреть их общую стоимость.",
+        },
+        en: {
+          home: "Home",
+          products: "Products",
+          contact: "Contact",
+          welcome: "Welcome to A'Shop Family",
+          heroTitle: "Find the products you need without leaving home!",
+          heroText:
+            "Explore our store's products and prices. Easily find what you need.",
+          viewProducts: "View products →",
+          ourStore: "OUR STORE",
+          chooseProduct: "Choose a product",
+          food: "🍞 Groceries",
+          drinks: "🥤 Drinks",
+          sweets: "🍫 Sweets",
+          settings: "Settings",
+          language: "🌐 Choose language",
+          appearance: "🎨 Appearance",
+          dark: "Dark mode",
+          light: "Light mode",
+          colors: "Colors",
+          device: "📱 Device view",
+          computer: "Desktop",
+          phone: "Phone",
+          footerText: "Products and prices — all in one place!",
+          premiumMessage: "This color is available in the Premium version.",
+          productCount: "products",
+          currency: "UZS",
+          addCart: "Add to list",
+          cartTitle: "🛒 Product list",
+          cartTotal: "Total price:",
+          clearCart: "Clear list",
+          emptyCart: "Your list is empty.",
+          remove: "Remove",
+          cartNote: "Collect products here and see their total price.",
+        },
+      };
+
+      let currentLanguage = localStorage.getItem("ashop-language") || "uz";
+      let currentCategory = "food";
+      let cart = [];
+
+      try {
+        cart = JSON.parse(localStorage.getItem("ashop-cart") || "[]");
+        if (!Array.isArray(cart)) cart = [];
+      } catch {
+        cart = [];
+      }
+
+      const grid = document.getElementById("productsGrid");
+      const t = () => translations[currentLanguage];
+
+      function money(value) {
+        return (
+          Number(value).toLocaleString("ru-RU").replace(/,/g, " ") +
+          " " +
+          t().currency
+        );
+      }
+
+      function priceNumber(value) {
+        return Number(value.replace(/\s/g, ""));
+      }
+
+      function findProduct(id) {
+        const [category, index] = id.split("-");
+        return products[category]?.[Number(index)];
+      }
+
+      function saveCart() {
+        localStorage.setItem("ashop-cart", JSON.stringify(cart));
+        renderCart();
+      }
+
+      function renderProducts() {
+        grid.innerHTML = "";
+
+        products[currentCategory].forEach((product, index) => {
+          const id = `${currentCategory}-${index}`;
+          const card = document.createElement("article");
+          card.className = "product-card";
+
+          const image = document.createElement("img");
+          image.src = product.img;
+          image.alt = product[currentLanguage];
+          image.loading = "lazy";
+
+          image.onerror = () => {
+            image.style.display = "none";
+            card.classList.add("image-error");
+          };
+
+          const info = document.createElement("div");
+          info.className = "product-info";
+
+          const name = document.createElement("h3");
+          name.className = "product-name";
+          name.textContent = product[currentLanguage];
+
+          const price = document.createElement("p");
+          price.className = "product-price";
+          price.textContent = product.price + " " + t().currency;
+
+          const add = document.createElement("button");
+          add.className = "add-cart";
+          add.dataset.add = id;
+          add.textContent = "＋ " + t().addCart;
+
+          info.append(name, price, add);
+          card.append(image, info);
+          grid.appendChild(card);
+        });
+
+        document.getElementById("productCount").textContent =
+          products[currentCategory].length + " " + t().productCount;
+      }
+
+      grid.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-add]");
+        if (!button) return;
+
+        const id = button.dataset.add;
+        const existing = cart.find((item) => item.id === id);
+
+        if (existing) {
+          existing.qty++;
         } else {
-          themeToggle.textContent = "☀️";
-          themeToggle.setAttribute("aria-label", "Oq rejimga o'tish");
-          themeToggle.title = "Oq rejim";
+          cart.push({ id, qty: 1 });
         }
+
+        saveCart();
+
+        button.classList.add("added");
+        button.textContent = "✓ " + t().addCart;
+
+        setTimeout(() => {
+          if (button.isConnected) {
+            button.classList.remove("added");
+            button.textContent = "＋ " + t().addCart;
+          }
+        }, 850);
       });
+
+      function renderCart() {
+        const container = document.getElementById("cartItems");
+        container.innerHTML = "";
+
+        let total = 0;
+        let count = 0;
+
+        cart = cart.filter((item) => findProduct(item.id));
+
+        cart.forEach((item) => {
+          const product = findProduct(item.id);
+          const lineTotal = priceNumber(product.price) * item.qty;
+
+          total += lineTotal;
+          count += item.qty;
+
+          const row = document.createElement("div");
+          row.className = "cart-item";
+
+          const img = document.createElement("img");
+          img.src = product.img;
+          img.alt = product[currentLanguage];
+
+          const details = document.createElement("div");
+          details.className = "cart-item-details";
+
+          const name = document.createElement("h3");
+          name.textContent = product[currentLanguage];
+
+          const price = document.createElement("p");
+          price.textContent = money(priceNumber(product.price));
+
+          const controls = document.createElement("div");
+          controls.className = "quantity-controls";
+
+          const minus = document.createElement("button");
+          minus.textContent = "−";
+          minus.setAttribute("aria-label", "Kamaytirish");
+
+          const qty = document.createElement("span");
+          qty.textContent = item.qty;
+
+          const plus = document.createElement("button");
+          plus.textContent = "+";
+          plus.setAttribute("aria-label", "Ko‘paytirish");
+
+          const remove = document.createElement("button");
+          remove.className = "remove-item";
+          remove.textContent = t().remove;
+
+          minus.addEventListener("click", () => {
+            item.qty--;
+            if (item.qty <= 0) {
+              cart = cart.filter((x) => x.id !== item.id);
+            }
+            saveCart();
+          });
+
+          plus.addEventListener("click", () => {
+            item.qty++;
+            saveCart();
+          });
+
+          remove.addEventListener("click", () => {
+            cart = cart.filter((x) => x.id !== item.id);
+            saveCart();
+          });
+
+          controls.append(minus, qty, plus, remove);
+          details.append(name, price, controls);
+          row.append(img, details);
+          container.appendChild(row);
+        });
+
+        if (!cart.length) {
+          const empty = document.createElement("p");
+          empty.className = "empty-cart";
+          empty.textContent = t().emptyCart;
+          container.appendChild(empty);
+        }
+
+        document.getElementById("cartCount").textContent = count;
+        document.getElementById("cartTotal").textContent = money(total);
+      }
+
+      function setLanguage(language) {
+        if (!translations[language]) return;
+
+        currentLanguage = language;
+        localStorage.setItem("ashop-language", language);
+        document.documentElement.lang = language;
+
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const key = element.dataset.i18n;
+          if (t()[key]) element.textContent = t()[key];
+        });
+
+        document.querySelectorAll(".language-button").forEach((button) => {
+          button.classList.toggle(
+            "active",
+            button.dataset.language === language,
+          );
+        });
+
+        renderProducts();
+        renderCart();
+      }
+
+      document.querySelectorAll(".language-button").forEach((button) => {
+        button.addEventListener("click", () =>
+          setLanguage(button.dataset.language),
+        );
+      });
+
+      document.querySelectorAll(".category-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          currentCategory = button.dataset.category;
+
+          document.querySelectorAll(".category-button").forEach((item) => {
+            item.classList.toggle("active", item === button);
+          });
+
+          renderProducts();
+        });
+      });
+
+      // SOZLAMALAR PANELI
+      const settingsPanel = document.getElementById("settingsPanel");
+      const settingsOverlay = document.getElementById("settingsOverlay");
+
+      function openSettings() {
+        closeCart();
+        settingsPanel.classList.add("open");
+        settingsOverlay.classList.add("show");
+      }
+
+      function closeSettings() {
+        settingsPanel.classList.remove("open");
+        settingsOverlay.classList.remove("show");
+      }
+
+      document
+        .getElementById("settingsOpen")
+        .addEventListener("click", openSettings);
+      document
+        .getElementById("settingsClose")
+        .addEventListener("click", closeSettings);
+      settingsOverlay.addEventListener("click", closeSettings);
+
+      // JAMLASH PANELI
+      const cartPanel = document.getElementById("cartPanel");
+      const cartOverlay = document.getElementById("cartOverlay");
+
+      function openCart() {
+        closeSettings();
+        cartPanel.classList.add("open");
+        cartOverlay.classList.add("show");
+      }
+
+      function closeCart() {
+        cartPanel.classList.remove("open");
+        cartOverlay.classList.remove("show");
+      }
+
+      document.getElementById("cartOpen").addEventListener("click", openCart);
+      document.getElementById("cartClose").addEventListener("click", closeCart);
+      cartOverlay.addEventListener("click", closeCart);
+
+      document.getElementById("clearCart").addEventListener("click", () => {
+        cart = [];
+        saveCart();
+      });
+
+      // QORONG‘I VA YORUG‘ MAVZU
+      function setMode(mode) {
+        document.body.dataset.mode = mode;
+        localStorage.setItem("ashop-mode", mode);
+
+        document.querySelectorAll(".mode-button").forEach((button) => {
+          button.classList.toggle("active", button.dataset.mode === mode);
+        });
+      }
+
+      document.querySelectorAll(".mode-button").forEach((button) => {
+        button.addEventListener("click", () => setMode(button.dataset.mode));
+      });
+
+      // RANGLAR
+      const freeColors = [
+        "green",
+        "lavender",
+        "blue",
+        "pink",
+        "orange",
+        "cyan",
+        "red",
+        "yellow",
+        "teal",
+        "purple",
+        "lime",
+        "coral",
+      ];
+
+      const colorValues = {
+        green: "#34d399",
+        lavender: "#a78bfa",
+        blue: "#60a5fa",
+        pink: "#f472b6",
+        orange: "#fb923c",
+        cyan: "#22d3ee",
+        red: "#f87171",
+        yellow: "#facc15",
+        teal: "#2dd4bf",
+        purple: "#c084fc",
+        lime: "#a3e635",
+        coral: "#fb7185",
+      };
+
+      function setAccent(color) {
+        if (!freeColors.includes(color)) {
+          document.getElementById("premiumMessage").classList.add("visible");
+          return;
+        }
+
+        document.getElementById("premiumMessage").classList.remove("visible");
+        document.documentElement.style.setProperty(
+          "--accent",
+          colorValues[color],
+        );
+        localStorage.setItem("ashop-accent", color);
+
+        document.querySelectorAll(".color-button").forEach((button) => {
+          button.classList.toggle("selected", button.dataset.accent === color);
+        });
+      }
+
+      document.querySelectorAll(".color-button").forEach((button) => {
+        button.addEventListener("click", () =>
+          setAccent(button.dataset.accent),
+        );
+      });
+
+      // KOMPYUTER / TELEFON KO‘RINISHI
+      document.querySelectorAll(".device-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const mobile = button.dataset.device === "mobile";
+          document.body.classList.toggle("mobile-view", mobile);
+
+          document.querySelectorAll(".device-button").forEach((item) => {
+            item.classList.toggle("active", item === button);
+          });
+        });
+      });
+
+      // BOSHLANG‘ICH SOZLAMALAR
+      setLanguage(currentLanguage);
+      setMode(localStorage.getItem("ashop-mode") || "dark");
+
+      const savedAccent = localStorage.getItem("ashop-accent") || "green";
+      setAccent(savedAccent);
+
+      renderCart();
     </script>
   </body>
 </html>
