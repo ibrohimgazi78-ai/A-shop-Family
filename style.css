@@ -479,6 +479,41 @@ footer > span {
   font-size: 12px;
 }
 
+/* TELEGRAM ALOQA */
+
+.telegram-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 5px 0 10px;
+  padding: 13px 22px;
+  border-radius: 12px;
+  background: #229ed9;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  transition: var(--transition);
+  box-shadow: 0 8px 22px rgba(34, 158, 217, 0.15);
+}
+
+.telegram-contact:hover {
+  background: #168ac2;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(34, 158, 217, 0.3);
+}
+
+.telegram-icon {
+  font-size: 18px;
+  transform: rotate(-25deg);
+}
+
+.telegram-username {
+  color: var(--accent);
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
 /* SOZLAMALAR VA JAMLASH PANELLARI */
 
 .settings-overlay,
@@ -1040,6 +1075,11 @@ body.mobile-view footer {
 
 body.mobile-view footer p {
   font-size: 11px;
+}
+
+body.mobile-view .telegram-contact {
+  font-size: 11px;
+  padding: 11px 16px;
 }
 
 /* RESPONSIVE */

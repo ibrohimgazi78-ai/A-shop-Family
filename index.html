@@ -10,6 +10,7 @@
       rel="stylesheet"
     />
   </head>
+
   <body>
     <div class="site-frame">
       <header class="header">
@@ -31,6 +32,7 @@
           <button class="cart-open" id="cartOpen" aria-label="Jamlash">
             🛒 <span id="cartCount">0</span>
           </button>
+
           <button
             class="settings-open"
             id="settingsOpen"
@@ -44,19 +46,22 @@
       <main>
         <section class="hero" id="bosh-sahifa">
           <div class="hero-content">
-            <span class="eyebrow" data-i18n="welcome"
-              >A'Shop Family do‘koniga xush kelibsiz</span
-            >
+            <span class="eyebrow" data-i18n="welcome">
+              A'Shop Family do‘koniga xush kelibsiz
+            </span>
+
             <h1 data-i18n="heroTitle">
               Kerakli mahsulotlarni uydan chiqmasdan ko‘ring!
             </h1>
+
             <p data-i18n="heroText">
               Do‘konimizdagi mahsulotlar va narxlar bilan tanishing. O‘zingizga
               kerakli mahsulotni oson toping.
             </p>
-            <a href="#mahsulotlar" class="main-button" data-i18n="viewProducts"
-              >Mahsulotlarni ko‘rish →</a
-            >
+
+            <a href="#mahsulotlar" class="main-button" data-i18n="viewProducts">
+              Mahsulotlarni ko‘rish →
+            </a>
           </div>
 
           <div class="hero-decoration">
@@ -73,7 +78,10 @@
               <span class="eyebrow" data-i18n="ourStore">BIZNING DO‘KON</span>
               <h2 data-i18n="chooseProduct">Mahsulotni tanlang</h2>
             </div>
-            <span class="product-count" id="productCount">15 ta mahsulot</span>
+
+            <span class="product-count" id="productCount">
+              15 ta mahsulot
+            </span>
           </div>
 
           <div class="category-list">
@@ -84,6 +92,7 @@
             >
               🍞 Oziq-ovqat
             </button>
+
             <button
               class="category-button"
               data-category="drinks"
@@ -91,6 +100,7 @@
             >
               🥤 Ichimliklar
             </button>
+
             <button
               class="category-button"
               data-category="sweets"
@@ -106,9 +116,23 @@
 
       <footer id="aloqa">
         <div class="footer-logo">A'Shop <b>Family</b></div>
+
         <p data-i18n="footerText">
           Mahsulotlar va narxlar — barchasi bir joyda!
         </p>
+
+        <a
+          href="https://t.me/ibrohim_rasulow"
+          class="telegram-contact"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="telegram-icon">➤</span>
+          <span data-i18n="telegramContact">Telegram orqali bog‘lanish</span>
+        </a>
+
+        <p class="telegram-username">@ibrohim_rasulow</p>
+
         <span>© 2026 A'Shop Family</span>
       </footer>
     </div>
@@ -124,21 +148,26 @@
 
       <div class="setting-group">
         <h3 data-i18n="language">🌐 Tilni tanlash</h3>
+
         <div class="language-options">
           <button class="language-button active" data-language="uz">
             🇺🇿 O‘zbekcha
           </button>
+
           <button class="language-button" data-language="ru">🇷🇺 Русский</button>
+
           <button class="language-button" data-language="en">🇬🇧 English</button>
         </div>
       </div>
 
       <div class="setting-group">
         <h3 data-i18n="appearance">🎨 Ko‘rinish</h3>
+
         <div class="mode-options">
           <button class="mode-button" data-mode="dark">
             🌙 <span data-i18n="dark">Qorong‘i</span>
           </button>
+
           <button class="mode-button" data-mode="light">
             ☀️ <span data-i18n="light">Yorug‘</span>
           </button>
@@ -147,6 +176,7 @@
 
       <div class="setting-group">
         <h3 data-i18n="colors">Ranglar</h3>
+
         <div class="color-options">
           <button
             class="color-button green selected"
@@ -208,6 +238,7 @@
             data-accent="coral"
             aria-label="Marjon"
           ></button>
+
           <button class="color-button indigo premium" data-accent="indigo">
             🔒
           </button>
@@ -218,6 +249,7 @@
             🔒
           </button>
         </div>
+
         <p
           class="premium-message"
           id="premiumMessage"
@@ -229,10 +261,12 @@
 
       <div class="setting-group">
         <h3 data-i18n="device">📱 Qurilma ko‘rinishi</h3>
+
         <div class="mode-options">
           <button class="device-button active" data-device="desktop">
             🖥️ <span data-i18n="computer">Kompyuter</span>
           </button>
+
           <button class="device-button" data-device="mobile">
             📱 <span data-i18n="phone">Telefon</span>
           </button>
@@ -256,9 +290,11 @@
           <span data-i18n="cartTotal">Umumiy narx:</span>
           <strong id="cartTotal">0 so‘m</strong>
         </div>
+
         <button id="clearCart" class="clear-cart" data-i18n="clearCart">
           Jamlashni tozalash
         </button>
+
         <p class="cart-note" data-i18n="cartNote">
           Bu bo‘lim mahsulotlarni jamlab, umumiy narxni hisoblash uchun.
         </p>
@@ -350,7 +386,7 @@
             ru: "Маш",
             en: "Mung beans",
             price: "30 000",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIghATVG3v95IqkJ8AoB4bnkIUHPHRCjD7ZCwaQ3QAaw3RDzEDsYrNxQcT&s=10",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIghATVG3v95IqkJ8AoZBIbnkIUHPHRCjD7ZCwaQ3QAaw3RDzEDsYrNxQcT&s=10",
           },
           {
             uz: "Mol go‘shti",
@@ -479,7 +515,7 @@
             ru: "Дюшес",
             en: "Pear soda",
             price: "9 990",
-            img: "https://tsx.x5static.net/i/400x400-fit/xdelivery/files/99/00/2a8e542812d7e42a83d7659e3b3d.jpg",
+            img: "https://tsx.x5static.net/i/400x400-fit/xdelivery/files/99/00/2a8e542812d7e42a83d7659e3b3d3.jpg",
           },
         ],
 
@@ -617,6 +653,7 @@
           computer: "Kompyuter",
           phone: "Telefon",
           footerText: "Mahsulotlar va narxlar — barchasi bir joyda!",
+          telegramContact: "Telegram orqali bog‘lanish",
           premiumMessage: "Bu rang Premium versiyada mavjud.",
           productCount: "ta mahsulot",
           currency: "so‘m",
@@ -629,6 +666,7 @@
           cartNote:
             "Bu bo‘lim mahsulotlarni jamlab, umumiy narxni hisoblash uchun.",
         },
+
         ru: {
           home: "Главная",
           products: "Товары",
@@ -653,6 +691,7 @@
           computer: "Компьютер",
           phone: "Телефон",
           footerText: "Товары и цены — всё в одном месте!",
+          telegramContact: "Связаться через Telegram",
           premiumMessage: "Этот цвет доступен в Premium версии.",
           productCount: "товаров",
           currency: "сум",
@@ -665,6 +704,7 @@
           cartNote:
             "Здесь можно собрать товары и посмотреть их общую стоимость.",
         },
+
         en: {
           home: "Home",
           products: "Products",
@@ -689,6 +729,7 @@
           computer: "Desktop",
           phone: "Phone",
           footerText: "Products and prices — all in one place!",
+          telegramContact: "Contact via Telegram",
           premiumMessage: "This color is available in the Premium version.",
           productCount: "products",
           currency: "UZS",
@@ -859,9 +900,11 @@
 
           minus.addEventListener("click", () => {
             item.qty--;
+
             if (item.qty <= 0) {
               cart = cart.filter((x) => x.id !== item.id);
             }
+
             saveCart();
           });
 
@@ -1032,10 +1075,12 @@
         }
 
         document.getElementById("premiumMessage").classList.remove("visible");
+
         document.documentElement.style.setProperty(
           "--accent",
           colorValues[color],
         );
+
         localStorage.setItem("ashop-accent", color);
 
         document.querySelectorAll(".color-button").forEach((button) => {
