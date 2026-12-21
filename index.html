@@ -5,935 +5,1058 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>𝓐’𝓢𝓱𝓸𝓹 𝓕𝓪𝓶𝓲𝓵𝔂</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>
 
-  <body>
-    <div class="site-frame">
-      <header class="header">
-        <a href="#bosh-sahifa" class="logo">
-          <img
-            src="https://i.ibb.co/ksDgsY54/a-clean-modern-vector-logo-brand-image-on-a-dark.png"
-            alt="A'Shop Family logo"
-          />
-          <span>A'Shop <b>Family</b></span>
-        </a>
+  <body data-mode="dark">
+    <!-- HEADER -->
+    <header class="header">
+      <a href="#bosh-sahifa" class="logo">
+        <img
+          src="https://i.ibb.co/ksDgsY54/a-clean-modern-vector-logo-brand-image-on-a-dark.png"
+          alt="A'Shop Family logotipi"
+        />
+        <span>A'Shop Family</span>
+      </a>
 
-        <nav>
-          <a href="#bosh-sahifa" data-i18n="home">Bosh sahifa</a>
-          <a href="#mahsulotlar" data-i18n="products">Mahsulotlar</a>
-          <a href="#aloqa" data-i18n="contact">Aloqa</a>
-        </nav>
+      <nav class="nav">
+        <a href="#bosh-sahifa" data-i18n="home">Bosh sahifa</a>
+        <a href="#mahsulotlar" data-i18n="products">Mahsulotlar</a>
+        <a href="#aloqa" data-i18n="contact">Aloqa</a>
+      </nav>
 
-        <div class="header-actions">
-          <button class="cart-open" id="cartOpen" aria-label="Jamlash">
-            🛒 <span id="cartCount">0</span>
-          </button>
+      <div class="header-actions">
+        <button class="icon-button" id="cartOpen" aria-label="Savatcha">
+          🛒 <span id="cartCount">0</span>
+        </button>
+        <button class="icon-button" id="settingsOpen" aria-label="Sozlamalar">
+          ⚙️
+        </button>
+      </div>
+    </header>
 
-          <button
-            class="settings-open"
-            id="settingsOpen"
-            aria-label="Sozlamalar"
+    <!-- HERO -->
+    <main>
+      <section class="hero" id="bosh-sahifa">
+        <div class="hero-content">
+          <span class="hero-label">🛍️ A'Shop Family</span>
+          <h1 data-i18n="heroTitle">
+            Kerakli mahsulotlarni uydan chiqmasdan ko‘ring!
+          </h1>
+          <p data-i18n="heroText">
+            Bizning online do‘konimiz orqali mahsulotlar va narxlarni uydan
+            chiqmasdan ko‘rishingiz mumkin.
+          </p>
+          <a href="#mahsulotlar" class="primary-button" data-i18n="seeProducts"
+            >Mahsulotlarni ko‘rish</a
           >
-            ⚙
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section class="products-section" id="mahsulotlar">
+        <div class="section-heading">
+          <span class="section-label">A'SHOP FAMILY</span>
+          <h2 data-i18n="ourProducts">Bizning mahsulotlar</h2>
+          <p data-i18n="chooseCategory">Kerakli bo‘limni tanlang</p>
+        </div>
+
+        <div class="category-buttons">
+          <button class="category-btn active" data-category="food">
+            🍞 <span data-i18n="food">Oziq-ovqat</span>
+          </button>
+          <button class="category-btn" data-category="drinks">
+            🥤 <span data-i18n="drinks">Ichimliklar</span>
+          </button>
+          <button class="category-btn" data-category="sweets">
+            🍫 <span data-i18n="sweets">Shirinliklar</span>
           </button>
         </div>
-      </header>
 
-      <main>
-        <section class="hero" id="bosh-sahifa">
-          <div class="hero-content">
-            <span class="eyebrow" data-i18n="welcome">
-              A'Shop Family do‘koniga xush kelibsiz
-            </span>
+        <div class="products-grid" id="productsGrid"></div>
+      </section>
+    </main>
 
-            <h1 data-i18n="heroTitle">
-              Kerakli mahsulotlarni uydan chiqmasdan ko‘ring!
-            </h1>
+    <!-- FOOTER -->
+    <footer class="footer" id="aloqa">
+      <h2>A'Shop Family</h2>
+      <p data-i18n="footerText">Biz bilan bog‘laning</p>
+      <a
+        href="https://t.me/ibrohim_rasulow"
+        target="_blank"
+        rel="noopener noreferrer"
+        >@ibrohim_rasulow</a
+      >
+      <p class="copyright">© 2027 A'Shop Family. All rights reserved.</p>
+    </footer>
 
-            <p data-i18n="heroText">
-              Do‘konimizdagi mahsulotlar va narxlar bilan tanishing. O‘zingizga
-              kerakli mahsulotni oson toping.
-            </p>
-
-            <a href="#mahsulotlar" class="main-button" data-i18n="viewProducts">
-              Mahsulotlarni ko‘rish →
-            </a>
-          </div>
-
-          <div class="hero-decoration">
-            <div class="hero-circle">🛍️</div>
-            <span class="float-item item-one">🍫</span>
-            <span class="float-item item-two">🥤</span>
-            <span class="float-item item-three">🍞</span>
-          </div>
-        </section>
-
-        <section class="products-section" id="mahsulotlar">
-          <div class="section-heading">
-            <div>
-              <span class="eyebrow" data-i18n="ourStore">BIZNING DO‘KON</span>
-              <h2 data-i18n="chooseProduct">Mahsulotni tanlang</h2>
-            </div>
-
-            <span class="product-count" id="productCount">
-              15 ta mahsulot
-            </span>
-          </div>
-
-          <div class="category-list">
-            <button
-              class="category-button active"
-              data-category="food"
-              data-i18n="food"
-            >
-              🍞 Oziq-ovqat
-            </button>
-
-            <button
-              class="category-button"
-              data-category="drinks"
-              data-i18n="drinks"
-            >
-              🥤 Ichimliklar
-            </button>
-
-            <button
-              class="category-button"
-              data-category="sweets"
-              data-i18n="sweets"
-            >
-              🍫 Shirinliklar
-            </button>
-          </div>
-
-          <div class="products-grid" id="productsGrid"></div>
-        </section>
-      </main>
-
-      <footer id="aloqa">
-        <div class="footer-logo">A'Shop <b>Family</b></div>
-
-        <p data-i18n="footerText">
-          Mahsulotlar va narxlar — barchasi bir joyda!
-        </p>
-
-        <a
-          href="https://t.me/ibrohim_rasulow"
-          class="telegram-contact"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span class="telegram-icon">➤</span>
-          <span data-i18n="telegramContact">Telegram orqali bog‘lanish</span>
-        </a>
-
-        <p class="telegram-username">@ibrohim_rasulow</p>
-
-        <span>© 2026 A'Shop Family</span>
-      </footer>
-    </div>
-
-    <!-- SOZLAMALAR -->
+    <!-- SETTINGS -->
     <div class="settings-overlay" id="settingsOverlay"></div>
-
     <aside class="settings-panel" id="settingsPanel">
-      <div class="settings-heading">
+      <div class="panel-heading">
         <h2 data-i18n="settings">Sozlamalar</h2>
-        <button id="settingsClose" aria-label="Yopish">✕</button>
+        <button class="close-button" id="settingsClose">✕</button>
       </div>
 
       <div class="setting-group">
-        <h3 data-i18n="language">🌐 Tilni tanlash</h3>
-
-        <div class="language-options">
-          <button class="language-button active" data-language="uz">
-            🇺🇿 O‘zbekcha
-          </button>
-
-          <button class="language-button" data-language="ru">🇷🇺 Русский</button>
-
-          <button class="language-button" data-language="en">🇬🇧 English</button>
-        </div>
+        <h3 data-i18n="language">🌐 Til</h3>
+        <select id="languageSelect">
+          <option value="uz">O‘zbekcha</option>
+          <option value="ru">Русский</option>
+          <option value="en">English</option>
+        </select>
       </div>
 
       <div class="setting-group">
         <h3 data-i18n="appearance">🎨 Ko‘rinish</h3>
-
-        <div class="mode-options">
-          <button class="mode-button" data-mode="dark">
+        <div class="mode-buttons">
+          <button id="darkMode">
             🌙 <span data-i18n="dark">Qorong‘i</span>
           </button>
-
-          <button class="mode-button" data-mode="light">
+          <button id="lightMode">
             ☀️ <span data-i18n="light">Yorug‘</span>
           </button>
         </div>
       </div>
 
       <div class="setting-group">
-        <h3 data-i18n="colors">Ranglar</h3>
-
-        <div class="color-options">
+        <h3 data-i18n="freeColors">🎨 Bepul ranglar</h3>
+        <div class="color-grid" id="freeColors">
           <button
-            class="color-button green selected"
-            data-accent="green"
+            class="color-swatch"
+            data-color="#34d399"
+            style="--swatch: #34d399"
             aria-label="Yashil"
           ></button>
           <button
-            class="color-button lavender"
-            data-accent="lavender"
+            class="color-swatch"
+            data-color="#a78bfa"
+            style="--swatch: #a78bfa"
             aria-label="Lavanda"
           ></button>
           <button
-            class="color-button blue"
-            data-accent="blue"
+            class="color-swatch"
+            data-color="#60a5fa"
+            style="--swatch: #60a5fa"
             aria-label="Ko‘k"
           ></button>
           <button
-            class="color-button pink"
-            data-accent="pink"
+            class="color-swatch"
+            data-color="#f472b6"
+            style="--swatch: #f472b6"
             aria-label="Pushti"
           ></button>
           <button
-            class="color-button orange"
-            data-accent="orange"
+            class="color-swatch"
+            data-color="#fb923c"
+            style="--swatch: #fb923c"
             aria-label="To‘q sariq"
           ></button>
           <button
-            class="color-button cyan"
-            data-accent="cyan"
+            class="color-swatch"
+            data-color="#22d3ee"
+            style="--swatch: #22d3ee"
             aria-label="Havorang"
           ></button>
           <button
-            class="color-button red"
-            data-accent="red"
+            class="color-swatch"
+            data-color="#f87171"
+            style="--swatch: #f87171"
             aria-label="Qizil"
           ></button>
           <button
-            class="color-button yellow"
-            data-accent="yellow"
+            class="color-swatch"
+            data-color="#facc15"
+            style="--swatch: #facc15"
             aria-label="Sariq"
           ></button>
           <button
-            class="color-button teal"
-            data-accent="teal"
+            class="color-swatch"
+            data-color="#2dd4bf"
+            style="--swatch: #2dd4bf"
             aria-label="Moviy-yashil"
           ></button>
           <button
-            class="color-button purple"
-            data-accent="purple"
+            class="color-swatch"
+            data-color="#c084fc"
+            style="--swatch: #c084fc"
             aria-label="Binafsha"
           ></button>
           <button
-            class="color-button lime"
-            data-accent="lime"
-            aria-label="Och yashil"
+            class="color-swatch"
+            data-color="#a3e635"
+            style="--swatch: #a3e635"
+            aria-label="Laym"
           ></button>
           <button
-            class="color-button coral"
-            data-accent="coral"
+            class="color-swatch"
+            data-color="#fb7185"
+            style="--swatch: #fb7185"
             aria-label="Marjon"
           ></button>
+        </div>
+      </div>
 
-          <button class="color-button indigo premium" data-accent="indigo">
+      <!-- PREMIUM COLORS -->
+      <div class="setting-group premium-colors-group">
+        <h3>👑 Premium ranglar</h3>
+        <div class="color-grid" id="premiumColors">
+          <button
+            class="color-swatch premium-swatch"
+            data-premium-color="#6366f1"
+            style="--swatch: #6366f1"
+            aria-label="Indigo"
+          >
             🔒
           </button>
-          <button class="color-button sunset premium" data-accent="sunset">
+          <button
+            class="color-swatch premium-swatch"
+            data-premium-color="#f43f5e"
+            style="--swatch: #f43f5e"
+            aria-label="Sunset"
+          >
             🔒
           </button>
-          <button class="color-button amber premium" data-accent="amber">
+          <button
+            class="color-swatch premium-swatch"
+            data-premium-color="#f59e0b"
+            style="--swatch: #f59e0b"
+            aria-label="Amber"
+          >
+            🔒
+          </button>
+          <button
+            class="color-swatch premium-swatch"
+            data-premium-color="#38bdf8"
+            style="--swatch: #38bdf8"
+            aria-label="Diamond Blue"
+          >
+            🔒
+          </button>
+          <button
+            class="color-swatch premium-swatch"
+            data-premium-color="#8b5cf6"
+            style="--swatch: #8b5cf6"
+            aria-label="Galaxy Purple"
+          >
+            🔒
+          </button>
+          <button
+            class="color-swatch premium-swatch"
+            data-premium-color="#ef4444"
+            style="--swatch: #ef4444"
+            aria-label="Ruby Red"
+          >
+            🔒
+          </button>
+          <button
+            class="color-swatch premium-swatch"
+            data-premium-color="#10b981"
+            style="--swatch: #10b981"
+            aria-label="Emerald Green"
+          >
+            🔒
+          </button>
+          <button
+            class="color-swatch premium-swatch"
+            data-premium-color="#2563eb"
+            style="--swatch: #2563eb"
+            aria-label="Sapphire"
+          >
             🔒
           </button>
         </div>
 
-        <p
-          class="premium-message"
-          id="premiumMessage"
-          data-i18n="premiumMessage"
-        >
-          Bu rang Premium versiyada mavjud.
+        <p id="premiumMessage"></p>
+
+        <button class="premium-auto-color" id="premiumAutoColor" type="button">
+          ▶ Premium Auto Color
+        </button>
+        <p class="premium-auto-hint" data-i18n="autoColorHint">
+          Har 3 soniyada 8 ta Premium rang ketma-ket almashadi.
         </p>
+
+        <button class="premium-open" id="premiumOpen">👑 Premium olish</button>
       </div>
 
       <div class="setting-group">
-        <h3 data-i18n="device">📱 Qurilma ko‘rinishi</h3>
-
-        <div class="mode-options">
-          <button class="device-button active" data-device="desktop">
-            🖥️ <span data-i18n="computer">Kompyuter</span>
-          </button>
-
-          <button class="device-button" data-device="mobile">
-            📱 <span data-i18n="phone">Telefon</span>
-          </button>
+        <h3 data-i18n="preview">📱 Ko‘rinishni tanlash</h3>
+        <div class="preview-buttons">
+          <button id="desktopPreview">🖥️ Kompyuter</button>
+          <button id="mobilePreview">📱 Telefon</button>
         </div>
       </div>
     </aside>
 
-    <!-- JAMLASH BO‘LIMI -->
+    <!-- CART -->
     <div class="cart-overlay" id="cartOverlay"></div>
-
     <aside class="cart-panel" id="cartPanel">
-      <div class="settings-heading">
-        <h2 data-i18n="cartTitle">🛒 Jamlash</h2>
-        <button id="cartClose" aria-label="Yopish">✕</button>
+      <div class="panel-heading">
+        <h2 data-i18n="cart">🛒 Savatcha</h2>
+        <button class="close-button" id="cartClose">✕</button>
       </div>
-
-      <div id="cartItems" class="cart-items"></div>
-
+      <div id="cartItems"></div>
       <div class="cart-bottom">
-        <div class="cart-total-row">
-          <span data-i18n="cartTotal">Umumiy narx:</span>
+        <h3>
+          <span data-i18n="total">Jami:</span>
           <strong id="cartTotal">0 so‘m</strong>
-        </div>
-
-        <button id="clearCart" class="clear-cart" data-i18n="clearCart">
-          Jamlashni tozalash
+        </h3>
+        <button class="clear-cart" id="clearCart" data-i18n="clearCart">
+          Savatchani tozalash
         </button>
-
-        <p class="cart-note" data-i18n="cartNote">
-          Bu bo‘lim mahsulotlarni jamlab, umumiy narxni hisoblash uchun.
-        </p>
       </div>
     </aside>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div class="product-modal-overlay" id="productModal">
+      <div class="product-modal">
+        <button class="close-button modal-close" id="productModalClose">
+          ✕
+        </button>
+        <div class="product-modal-image">
+          <img id="modalProductImage" src="" alt="" />
+        </div>
+        <div class="product-modal-info">
+          <div id="modalCrown" class="modal-crown" hidden>👑 PREMIUM</div>
+          <h2 id="modalProductName"></h2>
+          <p id="modalProductPrice"></p>
+          <button id="modalAddToCart" class="primary-button">
+            🛒 Savatchaga qo‘shish
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREMIUM MODAL -->
+    <div class="premium-overlay" id="premiumModal">
+      <div class="premium-modal">
+        <button class="close-button premium-close" id="premiumClose">✕</button>
+        <div class="premium-crown">👑</div>
+        <h2>A'Shop Premium</h2>
+        <p data-i18n="premiumDescription">
+          Premium imkoniyatlarini faollashtirish uchun kodni kiriting.
+        </p>
+        <input
+          id="premiumCode"
+          type="text"
+          placeholder="Premium kod"
+          autocomplete="off"
+        />
+        <button id="activatePremium" class="primary-button">
+          Premiumni faollashtirish
+        </button>
+        <p id="premiumStatus" role="status"></p>
+      </div>
+    </div>
 
     <script>
+      // =========================================
+      // A'SHOP FAMILY — 45 TA MAHSULOT
+      // =========================================
+
       const products = {
         food: [
           {
-            uz: "Yopgan non",
-            ru: "Лепёшка",
-            en: "Flatbread",
-            price: "5 000",
-            img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400",
+            id: "food1",
+            name: { uz: "Yopgan non", ru: "Лепёшка", en: "Flatbread" },
+            price: 5000,
+            image:
+              "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400",
           },
           {
-            uz: "Qatiq",
-            ru: "Катык",
-            en: "Katyk yogurt",
-            price: "12 000",
-            img: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400",
+            id: "food2",
+            name: { uz: "Qatiq", ru: "Катык", en: "Katyk yogurt" },
+            price: 12000,
+            image:
+              "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400",
           },
           {
-            uz: "Sut (qutida)",
-            ru: "Молоко (в упаковке)",
-            en: "Packaged milk",
-            price: "16 000",
-            img: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400",
+            id: "food3",
+            name: {
+              uz: "Sut (qutida)",
+              ru: "Молоко (в упаковке)",
+              en: "Packaged milk",
+            },
+            price: 16000,
+            image:
+              "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400",
           },
           {
-            uz: "Tuxum (1 dona)",
-            ru: "Яйцо (1 шт.)",
-            en: "Egg (1 pc)",
-            price: "2 000",
-            img: "https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=400",
+            id: "food4",
+            name: {
+              uz: "Tuxum (1 dona)",
+              ru: "Яйцо (1 шт.)",
+              en: "Egg (1 pc)",
+            },
+            price: 2000,
+            image:
+              "https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=400",
           },
           {
-            uz: "Guruch (1 kg)",
-            ru: "Рис (1 кг)",
-            en: "Rice (1 kg)",
-            price: "22 000",
-            img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400",
+            id: "food5",
+            name: { uz: "Guruch (1 kg)", ru: "Рис (1 кг)", en: "Rice (1 kg)" },
+            price: 22000,
+            image:
+              "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400",
           },
           {
-            uz: "Shakar (1 kg)",
-            ru: "Сахар (1 кг)",
-            en: "Sugar (1 kg)",
-            price: "10 000",
-            img: "https://oziqovqat.uz/uploads/products/13603/HPTvknE6rlun.jpg",
+            id: "food6",
+            name: {
+              uz: "Shakar (1 kg)",
+              ru: "Сахар (1 кг)",
+              en: "Sugar (1 kg)",
+            },
+            price: 10000,
+            image:
+              "https://oziqovqat.uz/uploads/products/13603/HPTvknE6rlun.jpg",
           },
           {
-            uz: "Un (1 kg)",
-            ru: "Мука (1 кг)",
-            en: "Flour (1 kg)",
-            price: "20 000",
-            img: "https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=400",
+            id: "food7",
+            name: { uz: "Un (1 kg)", ru: "Мука (1 кг)", en: "Flour (1 kg)" },
+            price: 20000,
+            image:
+              "https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=400",
           },
           {
-            uz: "Yog‘ (1 litr)",
-            ru: "Масло (1 л)",
-            en: "Cooking oil (1 L)",
-            price: "25 000",
-            img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400",
+            id: "food8",
+            name: {
+              uz: "Yog‘ (1 litr)",
+              ru: "Масло (1 л)",
+              en: "Cooking oil (1 L)",
+            },
+            price: 25000,
+            image:
+              "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400",
           },
           {
-            uz: "Makaron",
-            ru: "Макароны",
-            en: "Pasta",
-            price: "10 000",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbIfQeCBum8is8OoHYeZAIIeQjZQzexhThuFB47GpkSVr4FqKhIQnA-1nC&s=10",
+            id: "food9",
+            name: { uz: "Makaron", ru: "Макароны", en: "Pasta" },
+            price: 10000,
+            image:
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbIfQeCBum8is8OoHYeZAIIeQjZQzexhThuFB47GpkSVr4FqKhIQnA-1nC&s=10",
           },
           {
-            uz: "Kolbasa",
-            ru: "Колбаса",
-            en: "Sausage",
-            price: "65 000",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfhvoNEmCFQTfgnM2c_1UjC2bLbe7cQ9Lsglt1cp1ZCGCXXO_P39uyobI&s=10",
+            id: "food10",
+            name: { uz: "Kolbasa", ru: "Колбаса", en: "Sausage" },
+            price: 65000,
+            image:
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfhvoNEmCFQTfgnM2c_1UjC2bLbe7cQ9Lsglt1cp1ZCGCXXO_P39uyobI&s=10",
           },
           {
-            uz: "Tovuq go‘shti",
-            ru: "Куриное мясо",
-            en: "Chicken",
-            price: "43 000",
-            img: "https://sirstat.uz/images/2024obhiyestok/137.jpg",
+            id: "food11",
+            name: { uz: "Tovuq go‘shti", ru: "Куриное мясо", en: "Chicken" },
+            price: 43000,
+            image: "https://sirstat.uz/images/2024obhiyestok/137.jpg",
           },
           {
-            uz: "Mosh",
-            ru: "Маш",
-            en: "Mung beans",
-            price: "30 000",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIghATVG3v95IqkJ8AoZBIbnkIUHPHRCjD7ZCwaQ3QAaw3RDzEDsYrNxQcT&s=10",
+            id: "food12",
+            name: { uz: "Mosh", ru: "Маш", en: "Mung beans" },
+            price: 30000,
+            image:
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIghATVG3v95IqkJ8AoZBIbnkIUHPHRCjD7ZCwaQ3QAaw3RDzEDsYrNxQcT&s=10",
           },
           {
-            uz: "Mol go‘shti",
-            ru: "Говядина",
-            en: "Beef",
-            price: "135 000",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvjiWUdSt-8gE97ROMarBKrpCS0LHQqx8648c0hGdVpbse2E9ubUGF1Nk&s=10",
+            id: "food13",
+            name: { uz: "Mol go‘shti", ru: "Говядина", en: "Beef" },
+            price: 135000,
+            image:
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvjiWUdSt-8gE97ROMarBKrpCS0LHQqx8648c0hGdVpbse2E9ubUGF1Nk&s=10",
           },
           {
-            uz: "Baliq",
-            ru: "Рыба",
-            en: "Fish",
-            price: "89 990",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPOukG6Qn8zQXADkxIf4V1kFc1t63GPlrXQmP7gQ1uar4_dDGeUVcDZy-x&s=10",
+            id: "food14",
+            name: { uz: "Baliq", ru: "Рыба", en: "Fish" },
+            price: 89990,
+            image:
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPOukG6Qn8zQXADkxIf4V1kFc1t63GPlrXQmP7gQ1uar4_dDGeUVcDZy-x&s=10",
           },
           {
-            uz: "Qiyma",
-            ru: "Фарш",
-            en: "Minced meat",
-            price: "110 000",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbLz-s0-e4MVXJZFGCBXFhPUTZZoKyvDiNaTAXy8HKN1fs2kT6MRcxgCM&s=10",
+            id: "food15",
+            name: { uz: "Qiyma", ru: "Фарш", en: "Minced meat" },
+            price: 110000,
+            image:
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbLz-s0-e4MVXJZFGCBXFhPUTZZoKyvDiNaTAXy8HKN1fs2kT6MRcxgCM&s=10",
           },
         ],
 
         drinks: [
           {
-            uz: "Suv (1,5 litr)",
-            ru: "Вода (1,5 л)",
-            en: "Water (1.5 L)",
-            price: "4 500",
-            img: "https://images.unsplash.com/photo-1559839914-17aae19cec71?w=400",
+            id: "drink1",
+            name: {
+              uz: "Suv (1,5 litr)",
+              ru: "Вода (1,5 л)",
+              en: "Water (1.5 L)",
+            },
+            price: 4500,
+            image:
+              "https://images.unsplash.com/photo-1559839914-17aae19cec71?w=400",
           },
           {
-            uz: "Coca-Cola (1 litr)",
-            ru: "Coca-Cola (1 л)",
-            en: "Coca-Cola (1 L)",
-            price: "11 000",
-            img: "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400",
+            id: "drink2",
+            name: {
+              uz: "Coca-Cola (1 litr)",
+              ru: "Coca-Cola (1 л)",
+              en: "Coca-Cola (1 L)",
+            },
+            price: 11000,
+            image:
+              "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400",
           },
           {
-            uz: "Fanta (1 litr)",
-            ru: "Fanta (1 л)",
-            en: "Fanta (1 L)",
-            price: "12 000",
-            img: "https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=400",
+            id: "drink3",
+            name: {
+              uz: "Fanta (1 litr)",
+              ru: "Fanta (1 л)",
+              en: "Fanta (1 L)",
+            },
+            price: 12000,
+            image:
+              "https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=400",
           },
           {
-            uz: "Sharbat (1 litr)",
-            ru: "Сок (1 л)",
-            en: "Juice (1 L)",
-            price: "18 000",
-            img: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400",
+            id: "drink4",
+            name: {
+              uz: "Sharbat (1 litr)",
+              ru: "Сок (1 л)",
+              en: "Juice (1 L)",
+            },
+            price: 18000,
+            image:
+              "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400",
           },
           {
-            uz: "Pepsi (1 litr)",
-            ru: "Pepsi (1 л)",
-            en: "Pepsi (1 L)",
-            price: "12 000",
-            img: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400",
+            id: "drink5",
+            name: {
+              uz: "Pepsi (1 litr)",
+              ru: "Pepsi (1 л)",
+              en: "Pepsi (1 L)",
+            },
+            price: 12000,
+            image:
+              "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400",
           },
           {
-            uz: "Mineral suv (1 litr)",
-            ru: "Минеральная вода (1 л)",
-            en: "Mineral water (1 L)",
-            price: "5 000",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQocHVbhRZR6WXpTslVDCx4twheJqMC6_7AIIy-9q0s1A&s",
+            id: "drink6",
+            name: {
+              uz: "Mineral suv (1 litr)",
+              ru: "Минеральная вода (1 л)",
+              en: "Mineral water (1 L)",
+            },
+            price: 5000,
+            image:
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQocHVbhRZR6WXpTslVDCx4twheJqMC6_7AIIy-9q0s1A&s",
           },
           {
-            uz: "Gorilla Original (500 ml)",
-            ru: "Gorilla Original (500 мл)",
-            en: "Gorilla Original (500 ml)",
-            price: "15 000",
-            img: "https://gorillaenergy.com/cdn/shop/files/Gorila_ORIGINAL_can_mockup_500ml_khabib_e372f847-e020-4705-b1c5-f9300fad9e05.png?v=1763397878&width=800",
+            id: "drink7",
+            name: {
+              uz: "Gorilla Original (500 ml)",
+              ru: "Gorilla Original (500 мл)",
+              en: "Gorilla Original (500 ml)",
+            },
+            price: 15000,
+            image:
+              "https://gorillaenergy.com/cdn/shop/files/Gorila_ORIGINAL_can_mockup_500ml_khabib_e372f847-e020-4705-b1c5-f9300fad9e05.png?v=1763397878&width=800",
           },
           {
-            uz: "Ice Tea (250 ml)",
-            ru: "Холодный чай (250 мл)",
-            en: "Iced tea (250 ml)",
-            price: "6 000",
-            img: "https://www.torani.com/media/catalog/product/l/e/lemon_iced_tea.jpg?optimize=medium&fit=bounds&height=&width=",
+            id: "drink8",
+            name: {
+              uz: "Ice Tea (250 ml)",
+              ru: "Холодный чай (250 мл)",
+              en: "Iced tea (250 ml)",
+            },
+            price: 6000,
+            image:
+              "https://www.torani.com/media/catalog/product/l/e/lemon_iced_tea.jpg?optimize=medium&fit=bounds&height=&width=",
           },
           {
-            uz: "Flash energetik",
-            ru: "Энергетик Flash",
-            en: "Flash energy drink",
-            price: "12 000",
-            img: "https://dostavo4ka.uz/upload-file/2021/05/05/493/c07a1652-3982-44aa-8eeb-37cc0820484c.jpg",
+            id: "drink9",
+            name: {
+              uz: "Flash energetik",
+              ru: "Энергетик Flash",
+              en: "Flash energy drink",
+            },
+            price: 12000,
+            image:
+              "https://dostavo4ka.uz/upload-file/2021/05/05/493/c07a1652-3982-44aa-8eeb-37cc0820484c.jpg",
           },
           {
-            uz: "Red Bull",
-            ru: "Red Bull",
-            en: "Red Bull",
-            price: "20 000",
-            img: "https://dostavo4ka.uz/upload-file/2021/07/01/6221/570d52c6-a3dd-4328-8dcc-102e9dd9cb75.jpg",
+            id: "drink10",
+            name: { uz: "Red Bull", ru: "Red Bull", en: "Red Bull" },
+            price: 20000,
+            image:
+              "https://dostavo4ka.uz/upload-file/2021/07/01/6221/570d52c6-a3dd-4328-8dcc-102e9dd9cb75.jpg",
           },
           {
-            uz: "Sprite",
-            ru: "Sprite",
-            en: "Sprite",
-            price: "10 990",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS68XybLQxxZm34nZthKCwodm_gLIefl7r-WRQH6sIgLSkoMVI6nB76prvm&s=10",
+            id: "drink11",
+            name: { uz: "Sprite", ru: "Sprite", en: "Sprite" },
+            price: 10990,
+            image:
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS68XybLQxxZm34nZthKCwodm_gLIefl7r-WRQH6sIgLSkoMVI6nB76prvm&s=10",
           },
           {
-            uz: "Micco",
-            ru: "Micco",
-            en: "Micco",
-            price: "6 990",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTS38bwudJR2Ht-CoJryuPmZWxhMHNHPJktDxXLvV1f_V4c7SpvvKkXd_ni&s=10",
+            id: "drink12",
+            name: { uz: "Micco", ru: "Micco", en: "Micco" },
+            price: 6990,
+            image:
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTS38bwudJR2Ht-CoJryuPmZWxhMHNHPJktDxXLvV1f_V4c7SpvvKkXd_ni&s=10",
           },
           {
-            uz: "Raya",
-            ru: "Raya",
-            en: "Raya",
-            price: "6 000",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFaz4baYkB2IowpRGIoG1c7iiOJ2KsYCEWjrUcD2yspukRW76P3QdVsFtR&s=10",
+            id: "drink13",
+            name: { uz: "Raya", ru: "Raya", en: "Raya" },
+            price: 6000,
+            image:
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFaz4baYkB2IowpRGIoG1c7iiOJ2KsYCEWjrUcD2yspukRW76P3QdVsFtR&s=10",
           },
           {
-            uz: "Moxito Fresh",
-            ru: "Moxito Fresh",
-            en: "Moxito Fresh",
-            price: "12 000",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGWAw--z4sZ046GAblgG_eOf7wvgCSTzpxNlXrOOdyeJ4vKXs7KbQhzuw&s=10",
+            id: "drink14",
+            name: {
+              uz: "Moxito Fresh",
+              ru: "Moxito Fresh",
+              en: "Moxito Fresh",
+            },
+            price: 12000,
+            image:
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGWAw--z4sZ046GAblgG_eOf7wvgCSTzpxNlXrOOdyeJ4vKXs7KbQhzuw&s=10",
           },
           {
-            uz: "Dyushes",
-            ru: "Дюшес",
-            en: "Pear soda",
-            price: "9 990",
-            img: "https://tsx.x5static.net/i/400x400-fit/xdelivery/files/99/00/2a8e542812d7e42a83d7659e3b3d3.jpg",
+            id: "drink15",
+            name: { uz: "Dyushes", ru: "Дюшес", en: "Pear soda" },
+            price: 9990,
+            image:
+              "https://tsx.x5static.net/i/400x400-fit/xdelivery/files/99/00/2a8e542812d7e42a83d7659e3b3d3.jpg",
           },
         ],
 
         sweets: [
           {
-            uz: "Alpen Gold",
-            ru: "Alpen Gold",
-            en: "Alpen Gold",
-            price: "24 000",
-            img: "https://images.unsplash.com/photo-1511381939415-e44015466834?w=400",
+            id: "sweet1",
+            name: { uz: "Alpen Gold", ru: "Alpen Gold", en: "Alpen Gold" },
+            price: 24000,
+            image:
+              "https://images.unsplash.com/photo-1511381939415-e44015466834?w=400",
           },
           {
-            uz: "Pechenye",
-            ru: "Печенье",
-            en: "Cookies",
-            price: "13 000",
-            img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400",
+            id: "sweet2",
+            name: { uz: "Pechenye", ru: "Печенье", en: "Cookies" },
+            price: 13000,
+            image:
+              "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400",
           },
           {
-            uz: "Shokoladli tort (1 kg)",
-            ru: "Шоколадный торт (1 кг)",
-            en: "Chocolate cake (1 kg)",
-            price: "75 000",
-            img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400",
+            id: "sweet3",
+            name: {
+              uz: "Shokoladli tort (1 kg)",
+              ru: "Шоколадный торт (1 кг)",
+              en: "Chocolate cake (1 kg)",
+            },
+            price: 75000,
+            image:
+              "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400",
           },
           {
-            uz: "Konfet (1 kg)",
-            ru: "Конфеты (1 кг)",
-            en: "Candy (1 kg)",
-            price: "45 000",
-            img: "https://images.unsplash.com/photo-1581798459219-318e76aecc7b?w=400",
+            id: "sweet4",
+            name: {
+              uz: "Konfet (1 kg)",
+              ru: "Конфеты (1 кг)",
+              en: "Candy (1 kg)",
+            },
+            price: 45000,
+            image:
+              "https://images.unsplash.com/photo-1581798459219-318e76aecc7b?w=400",
           },
           {
-            uz: "Vafli",
-            ru: "Вафли",
-            en: "Wafers",
-            price: "33 000",
-            img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400",
+            id: "sweet5",
+            name: { uz: "Vafli", ru: "Вафли", en: "Wafers" },
+            price: 33000,
+            image:
+              "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400",
           },
           {
-            uz: "Muzqaymoq",
-            ru: "Мороженое",
-            en: "Ice cream",
-            price: "16 000",
-            img: "https://images.unsplash.com/photo-1560008581-09826d1de69e?w=400",
+            id: "sweet6",
+            name: { uz: "Muzqaymoq", ru: "Мороженое", en: "Ice cream" },
+            price: 16000,
+            image:
+              "https://images.unsplash.com/photo-1560008581-09826d1de69e?w=400",
           },
           {
-            uz: "Haribo",
-            ru: "Haribo",
-            en: "Haribo",
-            price: "7 000",
-            img: "https://images.uzum.uz/d9fgo9c9g1ku9j5l7vd0/original.jpg",
+            id: "sweet7",
+            name: { uz: "Haribo", ru: "Haribo", en: "Haribo" },
+            price: 7000,
+            image: "https://images.uzum.uz/d9fgo9c9g1ku9j5l7vd0/original.jpg",
           },
           {
-            uz: "Snickers",
-            ru: "Snickers",
-            en: "Snickers",
-            price: "6 990",
-            img: "https://basket-01.wbbasket.ru/vol112/part11227/11227923/images/big/1.webp?picsUpdate=0",
+            id: "sweet8",
+            name: { uz: "Snickers", ru: "Snickers", en: "Snickers" },
+            price: 6990,
+            image:
+              "https://basket-01.wbbasket.ru/vol112/part11227/11227923/images/big/1.webp?picsUpdate=0",
           },
           {
-            uz: "Kinder Bueno",
-            ru: "Kinder Bueno",
-            en: "Kinder Bueno",
-            price: "14 990",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPblaQJ_qFn8XiwzBhTzbjYJSwTkqtoF2DIHZ_Cr3-W_sSAGHezKs3R30&s=10",
+            id: "sweet9",
+            name: {
+              uz: "Kinder Bueno",
+              ru: "Kinder Bueno",
+              en: "Kinder Bueno",
+            },
+            price: 14990,
+            image:
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPblaQJ_qFn8XiwzBhTzbjYJSwTkqtoF2DIHZ_Cr3-W_sSAGHezKs3R30&s=10",
           },
           {
-            uz: "Raffaello",
-            ru: "Raffaello",
-            en: "Raffaello",
-            price: "42 990",
-            img: "https://dostavka-cvetov24.uz/wp-content/uploads/2021/10/konfety-raffaello-150-g.jpg",
+            id: "sweet10",
+            name: { uz: "Raffaello", ru: "Raffaello", en: "Raffaello" },
+            price: 42990,
+            image:
+              "https://dostavka-cvetov24.uz/wp-content/uploads/2021/10/konfety-raffaello-150-g.jpg",
           },
           {
-            uz: "Oreo",
-            ru: "Oreo",
-            en: "Oreo",
-            price: "12 990",
-            img: "https://cdn.shopify.com/s/files/1/0558/7366/7206/files/Trademark_image_1.jpg?v=1782325607",
+            id: "sweet11",
+            name: { uz: "Oreo", ru: "Oreo", en: "Oreo" },
+            price: 12990,
+            image:
+              "https://cdn.shopify.com/s/files/1/0558/7366/7206/files/Trademark_image_1.jpg?v=1782325607",
           },
           {
-            uz: "KitKat",
-            ru: "KitKat",
-            en: "KitKat",
-            price: "14 000",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxASXt8IPYxCFSkt1F6O0BikiK8vCm1dsgxkAkPj4etQ&s",
+            id: "sweet12",
+            name: { uz: "KitKat", ru: "KitKat", en: "KitKat" },
+            price: 14000,
+            image:
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxASXt8IPYxCFSkt1F6O0BikiK8vCm1dsgxkAkPj4etQ&s",
           },
           {
-            uz: "Twix",
-            ru: "Twix",
-            en: "Twix",
-            price: "13 990",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzgutnRPk48i1Bfi6Ha7E4d3qBPknMXOPkE4wD6ujdJqK-K9JplRvMIHQd&s=10",
+            id: "sweet13",
+            name: { uz: "Twix", ru: "Twix", en: "Twix" },
+            price: 13990,
+            image:
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzgutnRPk48i1Bfi6Ha7E4d3qBPknMXOPkE4wD6ujdJqK-K9JplRvMIHQd&s=10",
           },
           {
-            uz: "Milka",
-            ru: "Milka",
-            en: "Milka",
-            price: "16 990",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-X5I-4uRcBM6POoXMFr70qFjCKJXxNMLE17HBxsb17LiReuql8-7jxDE-&s=10",
+            id: "sweet14",
+            name: { uz: "Milka", ru: "Milka", en: "Milka" },
+            price: 16990,
+            image:
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-X5I-4uRcBM6POoXMFr70qFjCKJXxNMLE17HBxsb17LiReuql8-7jxDE-&s=10",
           },
           {
-            uz: "Millennium",
-            ru: "Millennium",
-            en: "Millennium",
-            price: "13 990",
-            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwqDm-Bl-Oow2-HpNpNcwa2t8X47OWXG0Yq8_Kkw9R7nqkolz0V7F0QYmM&s=10",
+            id: "sweet15",
+            name: { uz: "Millennium", ru: "Millennium", en: "Millennium" },
+            price: 13990,
+            image:
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwqDm-Bl-Oow2-HpNpNcwa2t8X47OWXG0Yq8_Kkw9R7nqkolz0V7F0QYmM&s=10",
           },
         ],
       };
+
+      // =========================================
+      // TARJIMALAR
+      // =========================================
 
       const translations = {
         uz: {
           home: "Bosh sahifa",
           products: "Mahsulotlar",
           contact: "Aloqa",
-          welcome: "A'Shop Family do‘koniga xush kelibsiz",
           heroTitle: "Kerakli mahsulotlarni uydan chiqmasdan ko‘ring!",
           heroText:
-            "Do‘konimizdagi mahsulotlar va narxlar bilan tanishing. O‘zingizga kerakli mahsulotni oson toping.",
-          viewProducts: "Mahsulotlarni ko‘rish →",
-          ourStore: "BIZNING DO‘KON",
-          chooseProduct: "Mahsulotni tanlang",
-          food: "🍞 Oziq-ovqat",
-          drinks: "🥤 Ichimliklar",
-          sweets: "🍫 Shirinliklar",
+            "Bizning online do‘konimiz orqali mahsulotlar va narxlarni uydan chiqmasdan ko‘rishingiz mumkin.",
+          seeProducts: "Mahsulotlarni ko‘rish",
+          ourProducts: "Bizning mahsulotlar",
+          chooseCategory: "Kerakli bo‘limni tanlang",
+          food: "Oziq-ovqat",
+          drinks: "Ichimliklar",
+          sweets: "Shirinliklar",
           settings: "Sozlamalar",
-          language: "🌐 Tilni tanlash",
+          language: "🌐 Til",
           appearance: "🎨 Ko‘rinish",
           dark: "Qorong‘i",
           light: "Yorug‘",
-          colors: "Ranglar",
-          device: "📱 Qurilma ko‘rinishi",
-          computer: "Kompyuter",
-          phone: "Telefon",
-          footerText: "Mahsulotlar va narxlar — barchasi bir joyda!",
-          telegramContact: "Telegram orqali bog‘lanish",
-          premiumMessage: "Bu rang Premium versiyada mavjud.",
-          productCount: "ta mahsulot",
-          currency: "so‘m",
-          addCart: "Jamlashga qo‘shish",
-          cartTitle: "🛒 Jamlash",
-          cartTotal: "Umumiy narx:",
-          clearCart: "Jamlashni tozalash",
-          emptyCart: "Hozircha hech qanday mahsulot jamlanmagan.",
+          freeColors: "🎨 Bepul ranglar",
+          preview: "📱 Ko‘rinishni tanlash",
+          cart: "🛒 Savatcha",
+          total: "Jami:",
+          clearCart: "Savatchani tozalash",
+          footerText: "Biz bilan bog‘laning",
+          add: "Savatchaga qo‘shish",
+          added: "Savatchaga qo‘shildi!",
+          empty: "Savatcha hozircha bo‘sh",
           remove: "O‘chirish",
-          cartNote:
-            "Bu bo‘lim mahsulotlarni jamlab, umumiy narxni hisoblash uchun.",
+          premiumLocked: "Bu rang Premium uchun!",
+          premiumActive: "Premium faol!",
+          premiumWrong: "Kod noto‘g‘ri!",
+          premiumSuccess: "Premium muvaffaqiyatli faollashtirildi!",
+          premiumAlready: "Premium allaqachon faollashtirilgan!",
+          autoColorHint:
+            "Har 3 soniyada 8 ta Premium rang ketma-ket almashadi.",
+          premiumDescription:
+            "Premium imkoniyatlarini faollashtirish uchun kodni kiriting.",
         },
-
         ru: {
           home: "Главная",
           products: "Товары",
           contact: "Контакты",
-          welcome: "Добро пожаловать в A'Shop Family",
-          heroTitle: "Выбирайте нужные товары, не выходя из дома!",
+          heroTitle: "Смотрите нужные товары, не выходя из дома!",
           heroText:
-            "Ознакомьтесь с товарами и ценами нашего магазина. Легко найдите то, что вам нужно.",
-          viewProducts: "Посмотреть товары →",
-          ourStore: "НАШ МАГАЗИН",
-          chooseProduct: "Выберите товар",
-          food: "🍞 Продукты",
-          drinks: "🥤 Напитки",
-          sweets: "🍫 Сладости",
+            "Просматривайте товары и цены нашего интернет-магазина, не выходя из дома.",
+          seeProducts: "Посмотреть товары",
+          ourProducts: "Наши товары",
+          chooseCategory: "Выберите категорию",
+          food: "Продукты",
+          drinks: "Напитки",
+          sweets: "Сладости",
           settings: "Настройки",
-          language: "🌐 Выберите язык",
+          language: "🌐 Язык",
           appearance: "🎨 Внешний вид",
-          dark: "Тёмная тема",
-          light: "Светлая тема",
-          colors: "Цвета",
-          device: "📱 Вид устройства",
-          computer: "Компьютер",
-          phone: "Телефон",
-          footerText: "Товары и цены — всё в одном месте!",
-          telegramContact: "Связаться через Telegram",
-          premiumMessage: "Этот цвет доступен в Premium версии.",
-          productCount: "товаров",
-          currency: "сум",
-          addCart: "Добавить в список",
-          cartTitle: "🛒 Список товаров",
-          cartTotal: "Общая сумма:",
-          clearCart: "Очистить список",
-          emptyCart: "Список пока пуст.",
+          dark: "Тёмная",
+          light: "Светлая",
+          freeColors: "🎨 Бесплатные цвета",
+          preview: "📱 Выберите вид",
+          cart: "🛒 Корзина",
+          total: "Итого:",
+          clearCart: "Очистить корзину",
+          footerText: "Свяжитесь с нами",
+          add: "Добавить в корзину",
+          added: "Добавлено в корзину!",
+          empty: "Корзина пока пуста",
           remove: "Удалить",
-          cartNote:
-            "Здесь можно собрать товары и посмотреть их общую стоимость.",
+          premiumLocked: "Этот цвет доступен в Premium!",
+          premiumActive: "Premium активен!",
+          premiumWrong: "Неверный код!",
+          premiumSuccess: "Premium успешно активирован!",
+          premiumAlready: "Premium уже активирован!",
+          autoColorHint:
+            "8 цветов Premium меняются по очереди каждые 3 секунды.",
+          premiumDescription:
+            "Введите код, чтобы активировать возможности Premium.",
         },
-
         en: {
           home: "Home",
           products: "Products",
           contact: "Contact",
-          welcome: "Welcome to A'Shop Family",
-          heroTitle: "Find the products you need without leaving home!",
-          heroText:
-            "Explore our store's products and prices. Easily find what you need.",
-          viewProducts: "View products →",
-          ourStore: "OUR STORE",
-          chooseProduct: "Choose a product",
-          food: "🍞 Groceries",
-          drinks: "🥤 Drinks",
-          sweets: "🍫 Sweets",
+          heroTitle: "See the products you need without leaving home!",
+          heroText: "Browse products and prices in our online store from home.",
+          seeProducts: "View products",
+          ourProducts: "Our products",
+          chooseCategory: "Choose a category",
+          food: "Groceries",
+          drinks: "Drinks",
+          sweets: "Sweets",
           settings: "Settings",
-          language: "🌐 Choose language",
+          language: "🌐 Language",
           appearance: "🎨 Appearance",
-          dark: "Dark mode",
-          light: "Light mode",
-          colors: "Colors",
-          device: "📱 Device view",
-          computer: "Desktop",
-          phone: "Phone",
-          footerText: "Products and prices — all in one place!",
-          telegramContact: "Contact via Telegram",
-          premiumMessage: "This color is available in the Premium version.",
-          productCount: "products",
-          currency: "UZS",
-          addCart: "Add to list",
-          cartTitle: "🛒 Product list",
-          cartTotal: "Total price:",
-          clearCart: "Clear list",
-          emptyCart: "Your list is empty.",
+          dark: "Dark",
+          light: "Light",
+          freeColors: "🎨 Free colors",
+          preview: "📱 Choose view",
+          cart: "🛒 Cart",
+          total: "Total:",
+          clearCart: "Clear cart",
+          footerText: "Contact us",
+          add: "Add to cart",
+          added: "Added to cart!",
+          empty: "Your cart is empty",
           remove: "Remove",
-          cartNote: "Collect products here and see their total price.",
+          premiumLocked: "This color requires Premium!",
+          premiumActive: "Premium is active!",
+          premiumWrong: "Incorrect code!",
+          premiumSuccess: "Premium activated successfully!",
+          premiumAlready: "Premium is already active!",
+          autoColorHint: "8 Premium colors change in sequence every 3 seconds.",
+          premiumDescription: "Enter the code to activate Premium features.",
         },
       };
 
-      let currentLanguage = localStorage.getItem("ashop-language") || "uz";
+      // =========================================
+      // ASOSIY SOZLAMALAR
+      // =========================================
+
+      const $ = (selector) => document.querySelector(selector);
+      const $$ = (selector) => document.querySelectorAll(selector);
+      const t = (key) => translations[currentLanguage][key] || key;
+
       let currentCategory = "food";
-      let cart = [];
+      let currentLanguage = localStorage.getItem("ashop-language") || "uz";
+      let currentMode = localStorage.getItem("ashop-mode") || "dark";
+      let currentAccent = localStorage.getItem("ashop-accent") || "#34d399";
+      let cart = JSON.parse(localStorage.getItem("ashop-cart") || "[]");
+      let selectedProduct = null;
+      let isPremium = localStorage.getItem("ashop-premium") === "active";
 
-      try {
-        cart = JSON.parse(localStorage.getItem("ashop-cart") || "[]");
-        if (!Array.isArray(cart)) cart = [];
-      } catch {
-        cart = [];
-      }
+      const premiumColors = [
+        "#6366f1",
+        "#f43f5e",
+        "#f59e0b",
+        "#38bdf8",
+        "#8b5cf6",
+        "#ef4444",
+        "#10b981",
+        "#2563eb",
+      ];
 
-      const grid = document.getElementById("productsGrid");
-      const t = () => translations[currentLanguage];
+      const freeColors = [
+        "#34d399",
+        "#a78bfa",
+        "#60a5fa",
+        "#f472b6",
+        "#fb923c",
+        "#22d3ee",
+        "#f87171",
+        "#facc15",
+        "#2dd4bf",
+        "#c084fc",
+        "#a3e635",
+        "#fb7185",
+      ];
+
+      let premiumAutoTimer = null;
+      let premiumAutoIndex = 0;
 
       function money(value) {
-        return (
-          Number(value).toLocaleString("ru-RU").replace(/,/g, " ") +
-          " " +
-          t().currency
-        );
+        return new Intl.NumberFormat("uz-UZ").format(value) + " so‘m";
       }
 
-      function priceNumber(value) {
-        return Number(value.replace(/\s/g, ""));
+      function getAllProducts() {
+        return Object.values(products).flat();
       }
 
       function findProduct(id) {
-        const [category, index] = id.split("-");
-        return products[category]?.[Number(index)];
+        return getAllProducts().find((product) => product.id === id);
       }
 
       function saveCart() {
         localStorage.setItem("ashop-cart", JSON.stringify(cart));
-        renderCart();
       }
 
+      // =========================================
+      // MAHSULOTLARNI CHIQARISH
+      // =========================================
+
       function renderProducts() {
+        const grid = $("#productsGrid");
         grid.innerHTML = "";
 
-        products[currentCategory].forEach((product, index) => {
-          const id = `${currentCategory}-${index}`;
+        products[currentCategory].forEach((product) => {
           const card = document.createElement("article");
           card.className = "product-card";
+          card.dataset.productId = product.id;
 
           const image = document.createElement("img");
-          image.src = product.img;
-          image.alt = product[currentLanguage];
+          image.src = product.image;
+          image.alt = product.name[currentLanguage];
           image.loading = "lazy";
-
-          image.onerror = () => {
-            image.style.display = "none";
-            card.classList.add("image-error");
-          };
 
           const info = document.createElement("div");
           info.className = "product-info";
 
           const name = document.createElement("h3");
-          name.className = "product-name";
-          name.textContent = product[currentLanguage];
+          name.textContent = product.name[currentLanguage];
 
           const price = document.createElement("p");
           price.className = "product-price";
-          price.textContent = product.price + " " + t().currency;
+          price.textContent = money(product.price);
 
-          const add = document.createElement("button");
-          add.className = "add-cart";
-          add.dataset.add = id;
-          add.textContent = "＋ " + t().addCart;
+          const addButton = document.createElement("button");
+          addButton.className = "add-to-cart";
+          addButton.textContent = "🛒 " + t("add");
+          addButton.addEventListener("click", (event) => {
+            event.stopPropagation();
+            addToCart(product.id);
+          });
 
-          info.append(name, price, add);
+          info.append(name, price, addButton);
           card.append(image, info);
+          card.addEventListener("click", () => openProductModal(product.id));
           grid.appendChild(card);
         });
-
-        document.getElementById("productCount").textContent =
-          products[currentCategory].length + " " + t().productCount;
       }
 
-      grid.addEventListener("click", (event) => {
-        const button = event.target.closest("[data-add]");
-        if (!button) return;
+      // =========================================
+      // SAVATCHA
+      // =========================================
 
-        const id = button.dataset.add;
+      function addToCart(id) {
         const existing = cart.find((item) => item.id === id);
 
         if (existing) {
-          existing.qty++;
+          existing.quantity += 1;
         } else {
-          cart.push({ id, qty: 1 });
+          cart.push({ id, quantity: 1 });
         }
 
         saveCart();
+        renderCart();
+      }
 
-        button.classList.add("added");
-        button.textContent = "✓ " + t().addCart;
+      function changeQuantity(id, amount) {
+        const item = cart.find((product) => product.id === id);
+        if (!item) return;
 
-        setTimeout(() => {
-          if (button.isConnected) {
-            button.classList.remove("added");
-            button.textContent = "＋ " + t().addCart;
-          }
-        }, 850);
-      });
+        item.quantity += amount;
+
+        if (item.quantity <= 0) {
+          cart = cart.filter((product) => product.id !== id);
+        }
+
+        saveCart();
+        renderCart();
+      }
 
       function renderCart() {
-        const container = document.getElementById("cartItems");
+        const container = $("#cartItems");
         container.innerHTML = "";
 
         let total = 0;
         let count = 0;
 
-        cart = cart.filter((item) => findProduct(item.id));
-
         cart.forEach((item) => {
           const product = findProduct(item.id);
-          const lineTotal = priceNumber(product.price) * item.qty;
+          if (!product) return;
 
-          total += lineTotal;
-          count += item.qty;
+          total += product.price * item.quantity;
+          count += item.quantity;
 
           const row = document.createElement("div");
           row.className = "cart-item";
 
-          const img = document.createElement("img");
-          img.src = product.img;
-          img.alt = product[currentLanguage];
-
-          const details = document.createElement("div");
-          details.className = "cart-item-details";
-
-          const name = document.createElement("h3");
-          name.textContent = product[currentLanguage];
+          const name = document.createElement("h4");
+          name.textContent = product.name[currentLanguage];
 
           const price = document.createElement("p");
-          price.textContent = money(priceNumber(product.price));
+          price.textContent = money(product.price * item.quantity);
 
           const controls = document.createElement("div");
           controls.className = "quantity-controls";
 
           const minus = document.createElement("button");
           minus.textContent = "−";
-          minus.setAttribute("aria-label", "Kamaytirish");
+          minus.addEventListener("click", () => changeQuantity(item.id, -1));
 
-          const qty = document.createElement("span");
-          qty.textContent = item.qty;
+          const quantity = document.createElement("span");
+          quantity.textContent = item.quantity;
 
           const plus = document.createElement("button");
           plus.textContent = "+";
-          plus.setAttribute("aria-label", "Ko‘paytirish");
+          plus.addEventListener("click", () => changeQuantity(item.id, 1));
 
-          const remove = document.createElement("button");
-          remove.className = "remove-item";
-          remove.textContent = t().remove;
-
-          minus.addEventListener("click", () => {
-            item.qty--;
-
-            if (item.qty <= 0) {
-              cart = cart.filter((x) => x.id !== item.id);
-            }
-
-            saveCart();
-          });
-
-          plus.addEventListener("click", () => {
-            item.qty++;
-            saveCart();
-          });
-
-          remove.addEventListener("click", () => {
-            cart = cart.filter((x) => x.id !== item.id);
-            saveCart();
-          });
-
-          controls.append(minus, qty, plus, remove);
-          details.append(name, price, controls);
-          row.append(img, details);
+          controls.append(minus, quantity, plus);
+          row.append(name, price, controls);
           container.appendChild(row);
         });
 
-        if (!cart.length) {
-          const empty = document.createElement("p");
-          empty.className = "empty-cart";
-          empty.textContent = t().emptyCart;
-          container.appendChild(empty);
+        if (count === 0) {
+          container.textContent = t("empty");
         }
 
-        document.getElementById("cartCount").textContent = count;
-        document.getElementById("cartTotal").textContent = money(total);
+        $("#cartTotal").textContent = money(total);
+        $("#cartCount").textContent = count;
       }
+
+      // =========================================
+      // TILNI ALMASHTIRISH
+      // =========================================
 
       function setLanguage(language) {
         if (!translations[language]) return;
@@ -942,33 +1065,251 @@
         localStorage.setItem("ashop-language", language);
         document.documentElement.lang = language;
 
-        document.querySelectorAll("[data-i18n]").forEach((element) => {
+        $$("[data-i18n]").forEach((element) => {
           const key = element.dataset.i18n;
-          if (t()[key]) element.textContent = t()[key];
-        });
-
-        document.querySelectorAll(".language-button").forEach((button) => {
-          button.classList.toggle(
-            "active",
-            button.dataset.language === language,
-          );
+          if (translations[language][key]) {
+            element.textContent = translations[language][key];
+          }
         });
 
         renderProducts();
         renderCart();
+
+        if (selectedProduct) {
+          updateProductModal(selectedProduct);
+        }
       }
 
-      document.querySelectorAll(".language-button").forEach((button) => {
-        button.addEventListener("click", () =>
-          setLanguage(button.dataset.language),
-        );
+      $("#languageSelect").addEventListener("change", (event) => {
+        setLanguage(event.target.value);
       });
 
-      document.querySelectorAll(".category-button").forEach((button) => {
+      // =========================================
+      // DARK / LIGHT MODE
+      // =========================================
+
+      function setMode(mode) {
+        currentMode = mode;
+        document.body.dataset.mode = mode;
+        localStorage.setItem("ashop-mode", mode);
+      }
+
+      $("#darkMode").addEventListener("click", () => setMode("dark"));
+      $("#lightMode").addEventListener("click", () => setMode("light"));
+
+      // =========================================
+      // RANGLAR
+      // =========================================
+
+      function setAccent(color) {
+        const isFree = freeColors.includes(color);
+        const isPremiumColor = premiumColors.includes(color);
+
+        if (!isFree && !(isPremium && isPremiumColor)) {
+          $("#premiumMessage").textContent = t("premiumLocked");
+          return false;
+        }
+
+        currentAccent = color;
+        document.documentElement.style.setProperty("--accent", color);
+        localStorage.setItem("ashop-accent", color);
+        $("#premiumMessage").textContent = "";
+
+        $$(".color-swatch").forEach((button) => {
+          button.classList.toggle(
+            "selected",
+            button.dataset.color === color ||
+              button.dataset.premiumColor === color,
+          );
+        });
+
+        return true;
+      }
+
+      function stopPremiumAutoColor() {
+        if (premiumAutoTimer !== null) {
+          clearInterval(premiumAutoTimer);
+          premiumAutoTimer = null;
+        }
+
+        const button = $("#premiumAutoColor");
+        button.textContent = "▶ Premium Auto Color";
+        button.classList.remove("active");
+      }
+
+      function startPremiumAutoColor() {
+        if (!isPremium) {
+          $("#premiumMessage").textContent = t("premiumLocked");
+          openPremiumModal();
+          return;
+        }
+
+        stopPremiumAutoColor();
+
+        const currentIndex = premiumColors.indexOf(currentAccent);
+        premiumAutoIndex =
+          currentIndex >= 0 ? (currentIndex + 1) % premiumColors.length : 0;
+
+        // Birinchi rang darhol almashadi.
+        setAccent(premiumColors[premiumAutoIndex]);
+
+        const button = $("#premiumAutoColor");
+        button.textContent = "⏸ Premium Auto Color";
+        button.classList.add("active");
+
+        // Keyingi ranglar har 3 soniyada almashadi.
+        premiumAutoTimer = setInterval(() => {
+          premiumAutoIndex = (premiumAutoIndex + 1) % premiumColors.length;
+          setAccent(premiumColors[premiumAutoIndex]);
+        }, 3000);
+      }
+
+      $("#premiumAutoColor").addEventListener("click", () => {
+        if (premiumAutoTimer !== null) {
+          stopPremiumAutoColor();
+        } else {
+          startPremiumAutoColor();
+        }
+      });
+
+      $$(".color-swatch[data-color]").forEach((button) => {
+        button.addEventListener("click", () => {
+          stopPremiumAutoColor();
+          setAccent(button.dataset.color);
+        });
+      });
+
+      function updatePremiumColors() {
+        $$(".premium-swatch").forEach((button) => {
+          button.textContent = isPremium ? "✓" : "🔒";
+          button.classList.toggle("unlocked", isPremium);
+        });
+
+        $("#premiumOpen").textContent = isPremium
+          ? "👑 Premium faol"
+          : "👑 Premium olish";
+
+        $("#premiumAutoColor").disabled = !isPremium;
+
+        if (isPremium) {
+          $("#premiumMessage").textContent = t("premiumActive");
+        }
+      }
+
+      $$(".premium-swatch").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (!isPremium) {
+            $("#premiumMessage").textContent = t("premiumLocked");
+            openPremiumModal();
+            return;
+          }
+
+          stopPremiumAutoColor();
+          setAccent(button.dataset.premiumColor);
+        });
+      });
+
+      // =========================================
+      // PREMIUM KODINI FAOLLASHTIRISH
+      // =========================================
+
+      const PREMIUM_CODE = "ASHOP-PREMIUM-2027";
+
+      function openPremiumModal() {
+        $("#premiumStatus").textContent = "";
+        $("#premiumStatus").className = "";
+        $("#premiumCode").value = "";
+        $("#premiumModal").classList.add("show");
+        $("#premiumCode").focus();
+      }
+
+      function closePremiumModal() {
+        $("#premiumModal").classList.remove("show");
+      }
+
+      function activatePremium() {
+        const enteredCode = $("#premiumCode").value.trim();
+
+        if (isPremium) {
+          $("#premiumStatus").textContent = t("premiumAlready");
+          $("#premiumStatus").className = "success-message";
+          return;
+        }
+
+        if (enteredCode === PREMIUM_CODE) {
+          isPremium = true;
+          localStorage.setItem("ashop-premium", "active");
+
+          updatePremiumColors();
+          $("#premiumStatus").textContent = t("premiumSuccess");
+          $("#premiumStatus").className = "success-message";
+        } else {
+          $("#premiumStatus").textContent = t("premiumWrong");
+          $("#premiumStatus").className = "error-message";
+        }
+      }
+
+      $("#premiumOpen").addEventListener("click", openPremiumModal);
+      $("#premiumClose").addEventListener("click", closePremiumModal);
+      $("#activatePremium").addEventListener("click", activatePremium);
+
+      $("#premiumCode").addEventListener("keydown", (event) => {
+        if (event.key === "Enter") activatePremium();
+      });
+
+      $("#premiumModal").addEventListener("click", (event) => {
+        if (event.target === $("#premiumModal")) closePremiumModal();
+      });
+
+      // =========================================
+      // MAHSULOT KATTA OYNASI
+      // =========================================
+
+      function updateProductModal(product) {
+        $("#modalProductImage").src = product.image;
+        $("#modalProductImage").alt = product.name[currentLanguage];
+        $("#modalProductName").textContent = product.name[currentLanguage];
+        $("#modalProductPrice").textContent = money(product.price);
+        $("#modalAddToCart").textContent = "🛒 " + t("add");
+        $("#modalCrown").hidden = !isPremium;
+      }
+
+      function openProductModal(id) {
+        selectedProduct = findProduct(id);
+        if (!selectedProduct) return;
+
+        updateProductModal(selectedProduct);
+        $("#productModal").classList.add("show");
+      }
+
+      function closeProductModal() {
+        $("#productModal").classList.remove("show");
+        selectedProduct = null;
+      }
+
+      $("#productModalClose").addEventListener("click", closeProductModal);
+
+      $("#productModal").addEventListener("click", (event) => {
+        if (event.target === $("#productModal")) {
+          closeProductModal();
+        }
+      });
+
+      $("#modalAddToCart").addEventListener("click", () => {
+        if (!selectedProduct) return;
+        addToCart(selectedProduct.id);
+        closeProductModal();
+      });
+
+      // =========================================
+      // KATEGORIYALAR
+      // =========================================
+
+      $$(".category-btn").forEach((button) => {
         button.addEventListener("click", () => {
           currentCategory = button.dataset.category;
 
-          document.querySelectorAll(".category-button").forEach((item) => {
+          $$(".category-btn").forEach((item) => {
             item.classList.toggle("active", item === button);
           });
 
@@ -976,145 +1317,92 @@
         });
       });
 
+      // =========================================
       // SOZLAMALAR PANELI
-      const settingsPanel = document.getElementById("settingsPanel");
-      const settingsOverlay = document.getElementById("settingsOverlay");
+      // =========================================
 
       function openSettings() {
-        closeCart();
-        settingsPanel.classList.add("open");
-        settingsOverlay.classList.add("show");
+        $("#settingsPanel").classList.add("open");
+        $("#settingsOverlay").classList.add("show");
       }
 
       function closeSettings() {
-        settingsPanel.classList.remove("open");
-        settingsOverlay.classList.remove("show");
+        $("#settingsPanel").classList.remove("open");
+        $("#settingsOverlay").classList.remove("show");
       }
 
-      document
-        .getElementById("settingsOpen")
-        .addEventListener("click", openSettings);
-      document
-        .getElementById("settingsClose")
-        .addEventListener("click", closeSettings);
-      settingsOverlay.addEventListener("click", closeSettings);
+      $("#settingsOpen").addEventListener("click", openSettings);
+      $("#settingsClose").addEventListener("click", closeSettings);
+      $("#settingsOverlay").addEventListener("click", closeSettings);
 
-      // JAMLASH PANELI
-      const cartPanel = document.getElementById("cartPanel");
-      const cartOverlay = document.getElementById("cartOverlay");
+      // =========================================
+      // SAVATCHA PANELI
+      // =========================================
 
       function openCart() {
-        closeSettings();
-        cartPanel.classList.add("open");
-        cartOverlay.classList.add("show");
+        $("#cartPanel").classList.add("open");
+        $("#cartOverlay").classList.add("show");
       }
 
       function closeCart() {
-        cartPanel.classList.remove("open");
-        cartOverlay.classList.remove("show");
+        $("#cartPanel").classList.remove("open");
+        $("#cartOverlay").classList.remove("show");
       }
 
-      document.getElementById("cartOpen").addEventListener("click", openCart);
-      document.getElementById("cartClose").addEventListener("click", closeCart);
-      cartOverlay.addEventListener("click", closeCart);
+      $("#cartOpen").addEventListener("click", openCart);
+      $("#cartClose").addEventListener("click", closeCart);
+      $("#cartOverlay").addEventListener("click", closeCart);
 
-      document.getElementById("clearCart").addEventListener("click", () => {
+      $("#clearCart").addEventListener("click", () => {
         cart = [];
         saveCart();
+        renderCart();
       });
 
-      // QORONG‘I VA YORUG‘ MAVZU
-      function setMode(mode) {
-        document.body.dataset.mode = mode;
-        localStorage.setItem("ashop-mode", mode);
+      // =========================================
+      // TELEFON / KOMPYUTER KO‘RINISHI
+      // =========================================
 
-        document.querySelectorAll(".mode-button").forEach((button) => {
-          button.classList.toggle("active", button.dataset.mode === mode);
-        });
-      }
-
-      document.querySelectorAll(".mode-button").forEach((button) => {
-        button.addEventListener("click", () => setMode(button.dataset.mode));
+      $("#desktopPreview").addEventListener("click", () => {
+        document.body.classList.remove("mobile-preview");
       });
 
-      // RANGLAR
-      const freeColors = [
-        "green",
-        "lavender",
-        "blue",
-        "pink",
-        "orange",
-        "cyan",
-        "red",
-        "yellow",
-        "teal",
-        "purple",
-        "lime",
-        "coral",
-      ];
+      $("#mobilePreview").addEventListener("click", () => {
+        document.body.classList.add("mobile-preview");
+      });
 
-      const colorValues = {
-        green: "#34d399",
-        lavender: "#a78bfa",
-        blue: "#60a5fa",
-        pink: "#f472b6",
-        orange: "#fb923c",
-        cyan: "#22d3ee",
-        red: "#f87171",
-        yellow: "#facc15",
-        teal: "#2dd4bf",
-        purple: "#c084fc",
-        lime: "#a3e635",
-        coral: "#fb7185",
-      };
+      // =========================================
+      // ESCAPE TUGMASI
+      // =========================================
 
-      function setAccent(color) {
-        if (!freeColors.includes(color)) {
-          document.getElementById("premiumMessage").classList.add("visible");
-          return;
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeSettings();
+          closeCart();
+          closeProductModal();
+          closePremiumModal();
         }
+      });
 
-        document.getElementById("premiumMessage").classList.remove("visible");
+      // =========================================
+      // SAYTNI ISHGA TUSHIRISH
+      // =========================================
 
-        document.documentElement.style.setProperty(
-          "--accent",
-          colorValues[color],
-        );
+      $("#languageSelect").value = currentLanguage;
 
-        localStorage.setItem("ashop-accent", color);
-
-        document.querySelectorAll(".color-button").forEach((button) => {
-          button.classList.toggle("selected", button.dataset.accent === color);
-        });
+      if (!isPremium && premiumColors.includes(currentAccent)) {
+        currentAccent = "#34d399";
       }
 
-      document.querySelectorAll(".color-button").forEach((button) => {
-        button.addEventListener("click", () =>
-          setAccent(button.dataset.accent),
-        );
-      });
-
-      // KOMPYUTER / TELEFON KO‘RINISHI
-      document.querySelectorAll(".device-button").forEach((button) => {
-        button.addEventListener("click", () => {
-          const mobile = button.dataset.device === "mobile";
-          document.body.classList.toggle("mobile-view", mobile);
-
-          document.querySelectorAll(".device-button").forEach((item) => {
-            item.classList.toggle("active", item === button);
-          });
-        });
-      });
-
-      // BOSHLANG‘ICH SOZLAMALAR
+      setMode(currentMode);
       setLanguage(currentLanguage);
-      setMode(localStorage.getItem("ashop-mode") || "dark");
-
-      const savedAccent = localStorage.getItem("ashop-accent") || "green";
-      setAccent(savedAccent);
-
+      setAccent(currentAccent);
+      updatePremiumColors();
+      renderProducts();
       renderCart();
     </script>
+
+    <!-- GOOGLE AUTHENTICATION — O‘ZGARTIRILMAYDI -->
     <script src="auth.js"></script>
   </body>
 </html>
