@@ -52,9 +52,9 @@
             Bizning online do‘konimiz orqali mahsulotlar va narxlarni uydan
             chiqmasdan ko‘rishingiz mumkin.
           </p>
-          <a href="#mahsulotlar" class="primary-button" data-i18n="seeProducts"
-            >Mahsulotlarni ko‘rish</a
-          >
+          <a href="#mahsulotlar" class="primary-button" data-i18n="seeProducts">
+            Mahsulotlarni ko‘rish
+          </a>
         </div>
       </section>
 
@@ -205,6 +205,7 @@
       <!-- PREMIUM COLORS -->
       <div class="setting-group premium-colors-group">
         <h3>👑 Premium ranglar</h3>
+
         <div class="color-grid" id="premiumColors">
           <button
             class="color-swatch premium-swatch"
@@ -270,6 +271,16 @@
           >
             🔒
           </button>
+
+          <!-- 9-RANG: YARIM KO‘K, YARIM HAVОRANG -->
+          <button
+            class="color-swatch premium-swatch"
+            data-premium-color="#60a5fa"
+            style="--swatch: linear-gradient(135deg, #2563eb 50%, #93c5fd 50%)"
+            aria-label="Ocean Split"
+          >
+            🔒
+          </button>
         </div>
 
         <p id="premiumMessage"></p>
@@ -277,8 +288,9 @@
         <button class="premium-auto-color" id="premiumAutoColor" type="button">
           ▶ Premium Auto Color
         </button>
+
         <p class="premium-auto-hint" data-i18n="autoColorHint">
-          Har 3 soniyada 8 ta Premium rang ketma-ket almashadi.
+          Har 1 soniyada 9 ta Premium rang ketma-ket almashadi.
         </p>
 
         <button class="premium-open" id="premiumOpen">👑 Premium olish</button>
@@ -790,10 +802,11 @@
           premiumSuccess: "Premium muvaffaqiyatli faollashtirildi!",
           premiumAlready: "Premium allaqachon faollashtirilgan!",
           autoColorHint:
-            "Har 3 soniyada 8 ta Premium rang ketma-ket almashadi.",
+            "Har 1 soniyada 9 ta Premium rang ketma-ket almashadi.",
           premiumDescription:
             "Premium imkoniyatlarini faollashtirish uchun kodni kiriting.",
         },
+
         ru: {
           home: "Главная",
           products: "Товары",
@@ -828,10 +841,11 @@
           premiumSuccess: "Premium успешно активирован!",
           premiumAlready: "Premium уже активирован!",
           autoColorHint:
-            "8 цветов Premium меняются по очереди каждые 3 секунды.",
+            "9 цветов Premium меняются по очереди каждую 1 секунду.",
           premiumDescription:
             "Введите код, чтобы активировать возможности Premium.",
         },
+
         en: {
           home: "Home",
           products: "Products",
@@ -864,7 +878,7 @@
           premiumWrong: "Incorrect code!",
           premiumSuccess: "Premium activated successfully!",
           premiumAlready: "Premium is already active!",
-          autoColorHint: "8 Premium colors change in sequence every 3 seconds.",
+          autoColorHint: "9 Premium colors change in sequence every 1 second.",
           premiumDescription: "Enter the code to activate Premium features.",
         },
       };
@@ -894,6 +908,7 @@
         "#ef4444",
         "#10b981",
         "#2563eb",
+        "#60a5fa",
       ];
 
       const freeColors = [
@@ -1137,6 +1152,10 @@
         button.classList.remove("active");
       }
 
+      // =========================================
+      // PREMIUM AUTO COLOR — 1 SONIYA
+      // =========================================
+
       function startPremiumAutoColor() {
         if (!isPremium) {
           $("#premiumMessage").textContent = t("premiumLocked");
@@ -1147,21 +1166,21 @@
         stopPremiumAutoColor();
 
         const currentIndex = premiumColors.indexOf(currentAccent);
+
         premiumAutoIndex =
           currentIndex >= 0 ? (currentIndex + 1) % premiumColors.length : 0;
 
-        // Birinchi rang darhol almashadi.
         setAccent(premiumColors[premiumAutoIndex]);
 
         const button = $("#premiumAutoColor");
         button.textContent = "⏸ Premium Auto Color";
         button.classList.add("active");
 
-        // Keyingi ranglar har 3 soniyada almashadi.
         premiumAutoTimer = setInterval(() => {
           premiumAutoIndex = (premiumAutoIndex + 1) % premiumColors.length;
+
           setAccent(premiumColors[premiumAutoIndex]);
-        }, 3000);
+        }, 1000);
       }
 
       $("#premiumAutoColor").addEventListener("click", () => {
@@ -1189,7 +1208,8 @@
           ? "👑 Premium faol"
           : "👑 Premium olish";
 
-        $("#premiumAutoColor").disabled = !isPremium;
+        // Tugma qulflanmaydi: Premium bo‘lmasa, Premium oynasini ochadi.
+        $("#premiumAutoColor").disabled = false;
 
         if (isPremium) {
           $("#premiumMessage").textContent = t("premiumActive");

@@ -1,0 +1,26 @@
+{
+  "name": "a'shop-family",
+  "version": "1.0.0",
+  "description": "karochi saytimda zor narsal bor",
+  "main": "auth.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ibrohimgazi78-ai/A-shop-Family.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ibrohimgazi78-ai/A-shop-Family/issues"
+  },
+  "homepage": "https://github.com/ibrohimgazi78-ai/A-shop-Family#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "firebase-admin": "^14.7.0",
+    "node-telegram-bot-api": "^0.66.0"
+  }
+}
