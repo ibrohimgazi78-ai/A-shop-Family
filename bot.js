@@ -10,7 +10,15 @@ const TelegramBot = require("node-telegram-bot-api");
 const { initializeApp, cert } = require("firebase-admin/app");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 
-const serviceAccount = require("./serviceAccountKey.json");
+// FIREBASE
+const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT_BASE64
+  ? JSON.parse(
+      Buffer.from(
+        process.env.FIREBASE_SERVICE_ACCOUNT_BASE64,
+        "base64",
+      ).toString("utf8"),
+    )
+  : require("./serviceAccountKey.json");
 
 initializeApp({
   credential: cert(serviceAccount),
@@ -18,22 +26,36 @@ initializeApp({
 
 const db = getFirestore();
 
+// BOT SOZLAMALARI
 const token = process.env.BOT_TOKEN?.trim();
-const ADMIN_ID = process.env.ADMIN_ID;
+const ADMIN_ID = process.env.ADMIN_ID?.trim();
 
-if (!token) {
-  console.error("BOT_TOKEN topilmadi!");
+if (!token || !ADMIN_ID) {
+  console.error("BOT_TOKEN yoki ADMIN_ID topilmadi!");
   process.exit(1);
 }
 
-const bot = new TelegramBot(token, { polling: true });
+const bot = new TelegramBot(token, {
+  polling: true,
+});
 
+// PREMIUM TARIFLAR
 const plans = {
-  10: { name: "10 kunlik Premium", days: 10 },
-  15: { name: "15 kunlik Premium", days: 15 },
-  365: { name: "1 yillik Premium", days: 365 },
+  10: {
+    name: "10 kunlik Premium",
+    days: 10,
+  },
+  15: {
+    name: "15 kunlik Premium",
+    days: 15,
+  },
+  365: {
+    name: "1 yillik Premium",
+    days: 365,
+  },
 };
 
+// ASOSIY MENYU
 const menu = {
   reply_markup: {
     keyboard: [["👑 Premium tariflar"], ["🛍 Do'kon haqida"], ["📞 Yordam"]],
@@ -41,48 +63,161 @@ const menu = {
   },
 };
 
+// START
 bot.onText(/^\/start$/, (msg) => {
   bot.sendMessage(msg.chat.id, "💚 A'Shop Family botiga xush kelibsiz!", menu);
 });
 
+// TELEGRAM ID
 bot.onText(/^\/id$/, (msg) => {
   bot.sendMessage(msg.chat.id, `Telegram ID: ${msg.from.id}`);
 });
 
-bot.on("message", (msg) => {
-  if (!msg.text || msg.text.startsWith("/")) return;
+// FOYDALANUVCHI MENYUSI
+bot.on("message", async (msg) => {
+  try {
+    if (!msg.text || msg.text.startsWith("/")) return;
 
-  if (msg.text === "👑 Premium tariflar") {
-    bot.sendMessage(msg.chat.id, "👑 Premium tarifini tanlang:", {
-      reply_markup: {
-        inline_keyboard: [
-          [{ text: "💎 10 kunlik", callback_data: "plan:10" }],
-          [{ text: "💎 15 kunlik", callback_data: "plan:15" }],
-          [{ text: "💎 1 yillik", callback_data: "plan:365" }],
-        ],
-      },
-    });
-  }
+    // ADMIN KOD KIRITISH JARAYONI
+    if (String(msg.from.id) === ADMIN_ID) {
+      const sessionRef = db.collection("admin_code_sessions").doc(ADMIN_ID);
 
-  if (msg.text === "🛍 Do'kon haqida") {
-    bot.sendMessage(msg.chat.id, "🛍 A'Shop Family — onlayn do'kon!");
-  }
+      const sessionSnap = await sessionRef.get();
 
-  if (msg.text === "📞 Yordam") {
-    bot.sendMessage(msg.chat.id, "📞 Administratorga murojaat qiling.");
+      if (sessionSnap.exists) {
+        const code = msg.text.trim().toUpperCase();
+
+        if (code.length < 3 || code.length > 80 || /\s/.test(code)) {
+          return bot.sendMessage(
+            ADMIN_ID,
+            "❌ Kod noto'g'ri. Bo'sh joysiz kod yuboring.",
+          );
+        }
+
+        const { requestId } = sessionSnap.data();
+
+        const requestRef = db.collection("premium_requests").doc(requestId);
+
+        const codeHash = crypto.createHash("sha256").update(code).digest("hex");
+
+        const codeRef = db.collection("premium_codes").doc(codeHash);
+
+        const result = await db.runTransaction(async (transaction) => {
+          const requestSnap = await transaction.get(requestRef);
+          const codeSnap = await transaction.get(codeRef);
+
+          if (!requestSnap.exists) {
+            throw new Error("Buyurtma topilmadi.");
+          }
+
+          if (requestSnap.data().status !== "awaiting_code") {
+            throw new Error("Buyurtma holati o'zgargan.");
+          }
+
+          if (codeSnap.exists) {
+            throw new Error("Bu kod bazada mavjud. Boshqa kod kiriting.");
+          }
+
+          const request = requestSnap.data();
+
+          transaction.set(codeRef, {
+            days: request.days,
+            used: false,
+            telegramId: request.telegramId,
+            requestId,
+            createdAt: FieldValue.serverTimestamp(),
+          });
+
+          transaction.update(requestRef, {
+            status: "code_sent",
+            codeHash,
+            codeSentAt: FieldValue.serverTimestamp(),
+          });
+
+          transaction.delete(sessionRef);
+
+          return request;
+        });
+
+        await bot.sendMessage(
+          result.telegramId,
+          "🎉 Premium kodingiz tayyor!\n\n" +
+            `🔑 Kod: ${code}\n\n` +
+            "Saytdagi Premium bo'limiga kirib, kodni kiriting.",
+        );
+
+        await bot.sendMessage(
+          ADMIN_ID,
+          "✅ Premium kodi foydalanuvchiga yuborildi!",
+        );
+
+        return;
+      }
+    }
+
+    // PREMIUM TARIFLAR
+    if (msg.text === "👑 Premium tariflar") {
+      return bot.sendMessage(msg.chat.id, "👑 Premium tarifini tanlang:", {
+        reply_markup: {
+          inline_keyboard: [
+            [
+              {
+                text: "💎 10 kunlik",
+                callback_data: "plan:10",
+              },
+            ],
+            [
+              {
+                text: "💎 15 kunlik",
+                callback_data: "plan:15",
+              },
+            ],
+            [
+              {
+                text: "💎 1 yillik",
+                callback_data: "plan:365",
+              },
+            ],
+          ],
+        },
+      });
+    }
+
+    // DO'KON HAQIDA
+    if (msg.text === "🛍 Do'kon haqida") {
+      return bot.sendMessage(msg.chat.id, "🛍 A'Shop Family — onlayn do'kon!");
+    }
+
+    // YORDAM
+    if (msg.text === "📞 Yordam") {
+      return bot.sendMessage(
+        msg.chat.id,
+        "📞 Administratorga murojaat qiling.",
+      );
+    }
+  } catch (error) {
+    console.error("Xabar xatosi:", error.message);
+
+    bot.sendMessage(ADMIN_ID, `❌ Xatolik: ${error.message}`).catch(() => {});
   }
 });
 
+// TUGMALAR
 bot.on("callback_query", async (query) => {
   try {
     const data = query.data || "";
 
-    // XARIDOR TARIF TANLADI
+    // FOYDALANUVCHI TARIF TANLADI
     if (data.startsWith("plan:")) {
       const planId = data.split(":")[1];
       const plan = plans[planId];
 
-      if (!plan) return;
+      if (!plan) {
+        return bot.answerCallbackQuery(query.id, {
+          text: "Tarif topilmadi!",
+          show_alert: true,
+        });
+      }
 
       const user = query.from;
 
@@ -135,9 +270,9 @@ bot.on("callback_query", async (query) => {
       return;
     }
 
-    // ADMIN TASDIQLASHI YOKI RAD ETISHI
+    // ADMIN AMALLARI
     if (data.startsWith("admin:")) {
-      if (String(query.from.id) !== String(ADMIN_ID)) {
+      if (String(query.from.id) !== ADMIN_ID) {
         return bot.answerCallbackQuery(query.id, {
           text: "Bu amal faqat administrator uchun!",
           show_alert: true,
@@ -149,33 +284,64 @@ bot.on("callback_query", async (query) => {
       if (!["approve", "reject"].includes(decision) || !requestId) {
         return bot.answerCallbackQuery(query.id, {
           text: "Noto'g'ri so'rov.",
+          show_alert: true,
         });
       }
 
       const requestRef = db.collection("premium_requests").doc(requestId);
 
-      const result = await db.runTransaction(async (transaction) => {
-        const snapshot = await transaction.get(requestRef);
+      const sessionRef = db.collection("admin_code_sessions").doc(ADMIN_ID);
 
-        if (!snapshot.exists) {
-          return { ok: false, reason: "So'rov topilmadi." };
+      const result = await db.runTransaction(async (transaction) => {
+        const requestSnap = await transaction.get(requestRef);
+        const sessionSnap = await transaction.get(sessionRef);
+
+        if (!requestSnap.exists) {
+          return {
+            ok: false,
+            reason: "So'rov topilmadi.",
+          };
         }
 
-        const request = snapshot.data();
+        const request = requestSnap.data();
 
         if (request.status !== "pending") {
-          return { ok: false, reason: "Bu so'rov oldin ko'rib chiqilgan." };
+          return {
+            ok: false,
+            reason: "Bu so'rov oldin ko'rib chiqilgan.",
+          };
         }
 
-        const newStatus = decision === "approve" ? "approved" : "rejected";
+        if (decision === "approve" && sessionSnap.exists) {
+          return {
+            ok: false,
+            reason: "Avvalgi buyurtma uchun kod yuboring.",
+          };
+        }
 
-        transaction.update(requestRef, {
-          status: newStatus,
-          reviewedAt: FieldValue.serverTimestamp(),
-          reviewedBy: ADMIN_ID,
-        });
+        if (decision === "approve") {
+          transaction.update(requestRef, {
+            status: "awaiting_code",
+            reviewedAt: FieldValue.serverTimestamp(),
+            reviewedBy: ADMIN_ID,
+          });
 
-        return { ok: true, request };
+          transaction.set(sessionRef, {
+            requestId,
+            createdAt: FieldValue.serverTimestamp(),
+          });
+        } else {
+          transaction.update(requestRef, {
+            status: "rejected",
+            reviewedAt: FieldValue.serverTimestamp(),
+            reviewedBy: ADMIN_ID,
+          });
+        }
+
+        return {
+          ok: true,
+          request,
+        };
       });
 
       if (!result.ok) {
@@ -187,8 +353,11 @@ bot.on("callback_query", async (query) => {
 
       if (decision === "approve") {
         await bot.sendMessage(
-          result.request.telegramId,
-          "✅ To'lovingiz administrator tomonidan tasdiqlandi!",
+          ADMIN_ID,
+          "✅ Buyurtma tasdiqlandi!\n\n" +
+            `👤 Xaridor: ${result.request.firstName}\n` +
+            `👑 Tarif: ${result.request.plan}\n\n` +
+            "Endi Premium kodni shu yerga yuboring:",
         );
       } else {
         await bot.sendMessage(
@@ -198,7 +367,10 @@ bot.on("callback_query", async (query) => {
       }
 
       await bot.answerCallbackQuery(query.id, {
-        text: decision === "approve" ? "Tasdiqlandi!" : "Rad etildi!",
+        text:
+          decision === "approve"
+            ? "Tasdiqlandi! Kodni yuboring."
+            : "Rad etildi!",
       });
 
       await bot.editMessageReplyMarkup(
@@ -210,7 +382,7 @@ bot.on("callback_query", async (query) => {
       );
     }
   } catch (error) {
-    console.error("Xatolik:", error.message);
+    console.error("Telegram xatosi:", error.message);
 
     await bot
       .answerCallbackQuery(query.id, {
@@ -221,8 +393,9 @@ bot.on("callback_query", async (query) => {
   }
 });
 
+// BOT XATOLIKLARI
 bot.on("polling_error", (error) => {
-  console.error("Telegram xatosi:", error.message);
+  console.error("Polling xatosi:", error.message);
 });
 
 console.log("💚 A'Shop Family bot ishga tushdi!");
