@@ -20,7 +20,7 @@
   "homepage": "https://github.com/ibrohimgazi78-ai/A-shop-Family#readme",
   "dependencies": {
     "dotenv": "^18.0.10",
-    "firebase-admin": "^14.7.0",
+    "firebase-admin": "^13.6.0",
     "node-telegram-bot-api": "^0.66.0"
   }
 }
