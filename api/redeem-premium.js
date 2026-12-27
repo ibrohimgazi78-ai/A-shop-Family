@@ -38,6 +38,13 @@ function getPremiumUntilMillis(value) {
   return 0;
 }
 
+// Doimiy ishlaydigan oddiy Premium kodlar
+const REUSABLE_CODES = {
+  "PROMO-10 DAY": 10,
+  "PROMOKOD-15": 15,
+  "PROA'SHOP FAMILY 2027": 365,
+};
+
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({
@@ -78,7 +85,10 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // Bot saqlagan SHA-256 kodini qidirish
+    // Oddiy kod bo‘lsa, kunini aniqlaymiz
+    const reusableDays = REUSABLE_CODES[code];
+
+    // Bot yaratgan bir martalik kod uchun hash
     const codeHash = crypto.createHash("sha256").update(code).digest("hex");
 
     const userRef = db.collection("users").doc(uid);
@@ -88,7 +98,6 @@ module.exports = async function handler(req, res) {
     const result = await db.runTransaction(async (transaction) => {
       const now = Date.now();
 
-      // Barcha hujjatlarni avval o‘qiymiz
       const [userSnap, codeSnap, attemptsSnap] = await Promise.all([
         transaction.get(userRef),
         transaction.get(codeRef),
@@ -120,10 +129,14 @@ module.exports = async function handler(req, res) {
       const validDays = [10, 15, 365];
 
       const codeData = codeSnap.exists ? codeSnap.data() : {};
-      const days = Number(codeData.days);
 
-      const codeIsValid =
-        codeSnap.exists && codeData.used !== true && validDays.includes(days);
+      // Oddiy kodlar qayta-qayta ishlaydi.
+      // Bot kodlari esa faqat bir marta ishlaydi.
+      const days = reusableDays || Number(codeData.days);
+
+      const codeIsValid = reusableDays
+        ? true
+        : codeSnap.exists && codeData.used !== true && validDays.includes(days);
 
       if (!codeIsValid) {
         transaction.set(
@@ -155,12 +168,14 @@ module.exports = async function handler(req, res) {
         startFrom + days * 24 * 60 * 60 * 1000,
       );
 
-      // Kodni ishlatilgan deb belgilash
-      transaction.update(codeRef, {
-        used: true,
-        usedBy: uid,
-        usedAt: Timestamp.fromMillis(now),
-      });
+      // Faqat bot yaratgan kodni ishlatilgan deb belgilaymiz
+      if (!reusableDays) {
+        transaction.update(codeRef, {
+          used: true,
+          usedBy: uid,
+          usedAt: Timestamp.fromMillis(now),
+        });
+      }
 
       // Foydalanuvchiga Premium berish
       transaction.set(
