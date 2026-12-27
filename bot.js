@@ -39,6 +39,13 @@ const bot = new TelegramBot(token, {
   polling: true,
 });
 
+// QAYTA ISHLATILADIGAN PREMIUM KODLAR
+const reusableCodes = {
+  "PROMO-10 DAY": 10,
+  "PROMOKOD-15": 15,
+  "PROA'SHOP FAMILY 2027": 365,
+};
+
 // PREMIUM TARIFLAR
 const plans = {
   10: {
@@ -87,16 +94,23 @@ bot.on("message", async (msg) => {
       if (sessionSnap.exists) {
         const code = msg.text.trim().toUpperCase();
 
-        if (code.length < 3 || code.length > 80 || /\s/.test(code)) {
-          return bot.sendMessage(
-            ADMIN_ID,
-            "❌ Kod noto'g'ri. Bo'sh joysiz kod yuboring.",
-          );
+        if (code.length < 3 || code.length > 80) {
+          return bot.sendMessage(ADMIN_ID, "❌ Kod uzunligi noto'g'ri.");
         }
 
         const { requestId } = sessionSnap.data();
 
         const requestRef = db.collection("premium_requests").doc(requestId);
+
+        const reusableDays = reusableCodes[code];
+
+        // FAQAT BIR MARTALIK KODLARDA BO'SH JOY TAQIQLANADI
+        if (!reusableDays && /\s/.test(code)) {
+          return bot.sendMessage(
+            ADMIN_ID,
+            "❌ Bir martalik kod bo'sh joysiz bo'lishi kerak.",
+          );
+        }
 
         const codeHash = crypto.createHash("sha256").update(code).digest("hex");
 
@@ -104,21 +118,45 @@ bot.on("message", async (msg) => {
 
         const result = await db.runTransaction(async (transaction) => {
           const requestSnap = await transaction.get(requestRef);
-          const codeSnap = await transaction.get(codeRef);
 
           if (!requestSnap.exists) {
             throw new Error("Buyurtma topilmadi.");
           }
 
-          if (requestSnap.data().status !== "awaiting_code") {
+          const request = requestSnap.data();
+
+          if (request.status !== "awaiting_code") {
             throw new Error("Buyurtma holati o'zgargan.");
           }
+
+          // QAYTA ISHLATILADIGAN KOD
+          if (reusableDays) {
+            if (reusableDays !== request.days) {
+              throw new Error(
+                `Bu kod ${reusableDays} kunlik tarif uchun. Xaridor ${request.days} kunlik tarif tanlagan.`,
+              );
+            }
+
+            transaction.update(requestRef, {
+              status: "code_sent",
+              codeType: "reusable",
+              codeSentAt: FieldValue.serverTimestamp(),
+            });
+
+            transaction.delete(sessionRef);
+
+            return {
+              request,
+              code,
+            };
+          }
+
+          // BOT YARATGAN BIR MARTALIK KOD
+          const codeSnap = await transaction.get(codeRef);
 
           if (codeSnap.exists) {
             throw new Error("Bu kod bazada mavjud. Boshqa kod kiriting.");
           }
-
-          const request = requestSnap.data();
 
           transaction.set(codeRef, {
             days: request.days,
@@ -131,18 +169,22 @@ bot.on("message", async (msg) => {
           transaction.update(requestRef, {
             status: "code_sent",
             codeHash,
+            codeType: "one_time",
             codeSentAt: FieldValue.serverTimestamp(),
           });
 
           transaction.delete(sessionRef);
 
-          return request;
+          return {
+            request,
+            code,
+          };
         });
 
         await bot.sendMessage(
-          result.telegramId,
+          result.request.telegramId,
           "🎉 Premium kodingiz tayyor!\n\n" +
-            `🔑 Kod: ${code}\n\n` +
+            `🔑 Kod: ${result.code}\n\n` +
             "Saytdagi Premium bo'limiga kirib, kodni kiriting.",
         );
 
